@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check YouTube metadata against YouTube's published limits.
 
 Usage: python check_metadata.py metadata.json

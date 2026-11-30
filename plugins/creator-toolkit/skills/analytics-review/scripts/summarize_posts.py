@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize a creator's post-level analytics CSV.
 
 Usage:

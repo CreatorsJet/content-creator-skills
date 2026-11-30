@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Validate every skill and the marketplace against the Agent Skills spec and CONTRIBUTING.md.
 
 Usage: python3 scripts/validate.py [--no-evals]
@@ -162,8 +161,8 @@ def check_skill(skill_dir, all_names):
 
 
 def check_evals(skill_dir):
-    where = f"plugins/{skill_dir.parent.parent.name}/skills/{skill_dir.name}/evals"
-    evals = skill_dir / "evals"
+    where = f"evals/{skill_dir.name}"
+    evals = ROOT / "evals" / skill_dir.name
     cases = [c for c in evals.iterdir() if c.is_dir() and c.name not in ("results", "files")] if evals.exists() else []
     if len(cases) < 3:
         err(where, f"{len(cases)} test case(s); at least 3 needed")
@@ -194,6 +193,7 @@ def check_evals(skill_dir):
 
 DIRECTORY_URL_FIELDS = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 JUNK = {".DS_Store", "Thumbs.db", "desktop.ini", "__MACOSX"}
+UNVERIFIED_OK = {".md", ".json", ".yaml", ".yml", ".txt", ".py", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 ALLOWED_BINARY = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".woff", ".woff2", ".ttf", ".otf"}
 
 
@@ -225,6 +225,14 @@ def check_plugin(pdir):
     if not (pdir / "LICENSE").exists():
         err(where, "LICENSE missing")
     files = [f for f in pdir.rglob("*") if f.is_file()]
+    if any(d.name == "evals" for d in pdir.rglob("*") if d.is_dir()):
+        err(where, "test cases belong in the top-level evals/ folder, not inside a plugin")
+    for f in files:
+        rel = f.relative_to(pdir)
+        if f.name != "LICENSE" and f.suffix.lower() not in UNVERIFIED_OK:
+            err(where, f"{rel}: file type not accepted from unverified organizations (keep plugins to Markdown, JSON, YAML, text, Python helpers and images)")
+        if f.suffix.lower() not in ALLOWED_BINARY and f.read_bytes()[:2] == b"#!":
+            err(where, f"{rel}: starts with #!, which unverified organizations can't submit")
     if len(files) > 512:
         err(where, f"{len(files)} files; the directory holds plugins over 512 files")
     for f in pdir.rglob("*"):

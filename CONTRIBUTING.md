@@ -18,8 +18,8 @@ plugins/<pack>/
   skills/<skill-name>/
     SKILL.md                        # required
     references/*.md                 # optional, loaded only when SKILL.md points to them
-    scripts/*.py                    # optional, Python 3 standard library only
-    evals/<case-name>/              # test cases (left out of the release zips)
+    scripts/*.py                    # optional, Python 3 standard library only, no #! line
+evals/<skill-name>/<case-name>/     # test cases, kept outside the plugins so installs stay lean
 ```
 
 - **Each skill belongs to exactly one pack.** A new pack needs a plugin folder, a marketplace entry and a `skills.sh.json` path; the validator checks all three.
@@ -79,10 +79,10 @@ Every skill uses these sections in this order:
 
 ## Evals
 
-At least 3 test cases per skill in `evals/<case-name>/`, in the format `claude plugin eval` reads:
+At least 3 test cases per skill in `evals/<skill-name>/<case-name>/` at the repo root (outside the plugin folders: installs stay lean, and the plugin directory only accepts text, Markdown, JSON, YAML and images from unverified organizations). Same format `claude plugin eval` reads:
 
 ```
-evals/<case-name>/
+evals/<skill-name>/<case-name>/
   prompt.md       # settings block, then the prompt exactly as a creator would type it
   case.yaml       # schema_version "1.1", name, expected_outcome
   graders/01-*.md # one checkable statement per file

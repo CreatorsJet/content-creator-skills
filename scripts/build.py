@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build the release downloads into dist/.
 
   dist/claude-ai/<skill>.zip      one zip per skill, for Claude.ai "Upload a skill"

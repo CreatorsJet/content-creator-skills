@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Turn a transcript into timed segments for picking clips.
 
 Usage:

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Count characters, words and spoken runtime so answers never guess a count.
 
 Usage:

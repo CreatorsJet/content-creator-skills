@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build a line-item quote for a creator brand deal.
 
 Example:
