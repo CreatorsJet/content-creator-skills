@@ -15,7 +15,7 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 RESERVED_PLUGIN_PREFIXES = ("claude-", "anthropic-", "anthropics-", "cc-plugin-")
 RESERVED_NAMES = {"claude", "anthropic", "claude-code", "agent-skills", "anthropic-agent-skills", "claude-plugins-official"}
 PROFILE_LINE = "If `.agents/creator-profile.md` exists"
-HOW_TO_ANSWER = "## How to answer\n\n- Answer what was asked first. Use the full output only when the request calls for it.\n- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.\n- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.\n- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.\n- Present rules of thumb as starting points to test, not facts.\n"
+HOW_TO_ANSWER = "## How to answer\n\n- Answer what was asked first. Use the full output only when the request calls for it.\n- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.\n- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.\n- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.\n- Present rules of thumb as starting points to test, not facts.\n"
 RELATED_LINE = 'Offer these to the creator as plain next steps, never by skill name.'
 
 errors, warnings = [], []
@@ -118,11 +118,6 @@ def check_skill(skill_dir, all_names):
         for other in all_names:
             if "-" in other and other in block:
                 err(where, f"output template names skill {other!r}; templates are what the creator sees")
-    local_count = skill_dir / "scripts" / "count.py"
-    if local_count.exists() and local_count.read_text() != (ROOT / "scripts" / "count.py").read_text():
-        err(where, "scripts/count.py differs from the root scripts/count.py")
-    if "scripts/count.py" in body.replace(HOW_TO_ANSWER, "") and not local_count.exists():
-        err(where, "mentions scripts/count.py but doesn't bundle it")
     if "## Related skills" not in body:
         err(where, "missing '## Related skills' section")
     elif RELATED_LINE not in body.split("## Related skills", 1)[1]:
@@ -193,7 +188,7 @@ def check_evals(skill_dir):
 
 DIRECTORY_URL_FIELDS = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 JUNK = {".DS_Store", "Thumbs.db", "desktop.ini", "__MACOSX"}
-UNVERIFIED_OK = {".md", ".json", ".yaml", ".yml", ".txt", ".py", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+UNVERIFIED_OK = {".md", ".json", ".yaml", ".yml", ".txt", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 ALLOWED_BINARY = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".woff", ".woff2", ".ttf", ".otf"}
 
 
@@ -230,7 +225,7 @@ def check_plugin(pdir):
     for f in files:
         rel = f.relative_to(pdir)
         if f.name != "LICENSE" and f.suffix.lower() not in UNVERIFIED_OK:
-            err(where, f"{rel}: file type not accepted from unverified organizations (keep plugins to Markdown, JSON, YAML, text, Python helpers and images)")
+            err(where, f"{rel}: file type not accepted from unverified organizations (plugins hold only Markdown, JSON, YAML, text and images; write rules as text, not scripts)")
         if f.suffix.lower() not in ALLOWED_BINARY and f.read_bytes()[:2] == b"#!":
             err(where, f"{rel}: starts with #!, which unverified organizations can't submit")
     if len(files) > 512:

@@ -4,7 +4,7 @@ description: "Gets YouTube videos found in search: picks the target query and wr
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # YouTube SEO
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## Quick requests
@@ -57,7 +57,7 @@ Tags play a minimal role in discovery; they mostly help with misspellings and va
 
 ## 5. Check before handing over
 
-If you can run code, save `{"title": "...", "description": "...", "tags": [...]}` as JSON and run `python3 scripts/check_metadata.py metadata.json` yourself; fix everything it reports. Never ask the creator to run it and don't mention it. Without code, check the same rules by counting carefully.
+Check every rule in `references/youtube-limits.md` before handing over, with code when you can: title and description length, the tag total (multi-word tags count their quotes and commas between tags count), the hashtag count, and the chapter rules (first at 0:00, at least 3, ascending, each at least 10 seconds). Fix anything that fails, and don't mention the check.
 
 **Shorts:** put the query in the title, add 1–3 hashtags, and say and show the keyword early in the video.
 

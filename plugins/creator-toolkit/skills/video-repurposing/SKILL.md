@@ -4,7 +4,7 @@ description: "Turns one piece of content into many: ranked clips with real times
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Repurpose content
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## 1. Quick requests
@@ -39,13 +39,7 @@ Timestamps have to come from the source:
 
 With only a link and no way to fetch the transcript, ask the creator to paste it or download the subtitles, and never guess what the video says. If the link looks like a well-known video that isn't the creator's (a famous music video, a news clip), say so and ask for the right one.
 
-For an SRT, VTT or timestamped transcript, run:
-
-```bash
-python3 scripts/transcript_segments.py transcript.srt --target 45
-```
-
-It outputs numbered segments with start, end and word counts (`--target` = rough segment length in seconds). Cite only times from this output.
+For an SRT, VTT or timestamped transcript, read the cue times (parse them with code if you can) and group the cues into numbered segments of about 45 seconds that end at a sentence, each with its start, end and word count. Cite only times that appear in the transcript.
 
 ## 3. Pick the clips
 

@@ -33,7 +33,7 @@ Caveats to tell the creator:
 
 ## Rights and extras (priced on top of creation; editorial starting points)
 
-These are also the defaults of `scripts/quote.py`.
+**Quote formula:** total = creation (sum of deliverables) + usage (creation × rate × months) + exclusivity (creation × rate × months) + raw footage (creation × 50%), minus any bundle discount on that subtotal.
 
 | Item | Starting point |
 |---|---|

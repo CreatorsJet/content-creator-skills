@@ -1,6 +1,6 @@
 # YouTube metadata limits
 
-Last verified: 2026-11 (YouTube Help). `scripts/check_metadata.py` checks these; update both together if YouTube changes them.
+Last verified: 2026-11 (YouTube Help).
 
 ## Title
 - Maximum **100 characters**; `<` and `>` aren't allowed.

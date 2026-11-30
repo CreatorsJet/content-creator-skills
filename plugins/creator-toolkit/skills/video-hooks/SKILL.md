@@ -4,7 +4,7 @@ description: "Writes, scores and fixes video hooks as complete packages (spoken 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Video hooks
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## Quick requests
@@ -40,7 +40,7 @@ Read `references/hook-types.md`. Draft 10 packages across at least 5 hook types.
 Rules that make hooks work:
 - **Start in the middle.** The first word carries meaning: no greeting, no name, no "so today".
 - **Specific beats vague**, but only with the creator's own facts. Use their numbers exactly as given; never derive a new figure (a price per plate, a timeframe, a result). If a number would help and they didn't give one, write `[your number]`.
-- **One idea**, about 2 seconds to say for short-form. Check with `scripts/count.py` (about 5 spoken words per 2 seconds).
+- **One idea**, about 2 seconds to say for short-form. Count the words (about 5 spoken words per 2 seconds).
 - **Text and speech reinforce, not repeat.** Many people watch muted, so the text alone must make sense.
 - **Visual change by second 1–2**: movement, a cut, or the payoff shown early.
 - **Honest.** The video delivers what the hook promises, early. No fake urgency, controversy or results.
@@ -90,7 +90,7 @@ Match the length and specificity of `references/examples.md`.
 
 - Every number, price, result or timeframe in a hook comes from the creator, or is a `[placeholder]`.
 - Each score shows all four criteria, totals add up, and the order follows the totals.
-- Spoken lines for short-form are about 2 seconds (run `scripts/count.py`); on-screen text is 8 words or fewer.
+- Spoken lines for short-form are about 2 seconds (count the words); on-screen text is 8 words or fewer.
 - Each hook's payoff matches what the video actually delivers.
 - No rubric labels or internal wording ("stop 1", "full list of 10") in the reply; scores, if shown, are a simple column.
 

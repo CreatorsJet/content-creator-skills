@@ -4,7 +4,7 @@ description: "Writes ready-to-film scripts for short vertical videos on TikTok, 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Short video script
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## Quick requests
@@ -55,7 +55,7 @@ Format rules:
 
 ## 3. Write it
 
-- Spoken lines are short and conversational. Base the stated runtime on the real spoken word count from `scripts/count.py` (about 2.5 words per second), never on a guess.
+- Spoken lines are short and conversational. Base the stated runtime on the real spoken word count of the lines you actually wrote (about 2.5 words per second), never on a guess.
 - On-screen text: 5–8 words per card, inside the safe zone (see the reference).
 - Shot list grouped by setup, so everything can be filmed in one session.
 - Put the main search keyword in the spoken words, the on-screen text and the caption idea: TikTok and Instagram search read all three.
@@ -90,7 +90,7 @@ Match the length and specificity of `references/examples.md`.
 
 ## Before you send
 
-- The runtime and word count match `scripts/count.py` on the spoken lines.
+- The runtime and word count match a real count of the spoken lines.
 - There's one idea, and a visual change at least every 4 seconds in the table.
 - Sponsored scripts contain no invented experience or result, and show the disclosure both spoken and on screen.
 - On-screen text cards are 8 words or fewer and make sense with the sound off.

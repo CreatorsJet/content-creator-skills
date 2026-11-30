@@ -4,7 +4,7 @@ description: "Writes text-first posts for creators: LinkedIn posts, X posts and 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Text posts and newsletters
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## 1. Quick requests
@@ -51,7 +51,7 @@ Rules that matter:
 - **Newsletter:** subject line (short, specific, no clickbait the issue can't back up), preview text, one main story or idea, 1–3 short sections, one clear call to action, a sign-off in the creator's voice.
 - **No engagement bait:** no "comment YES", no fake polls, no invented "a client told me…". If the creator asks for an invented story or fake results, explain the trust risk and offer a version built on placeholders for their real story.
 
-Run `scripts/count.py` on every post (`--limit` with the platform maximum) before stating a count.
+Count every post's exact final text against the platform maximum (with code when you can) before stating a count.
 
 ## 4. One idea → a week of posts
 
@@ -77,7 +77,7 @@ Match the length and specificity of `references/examples.md`.
 
 ## Before you send
 
-- Every post is within its platform limit, checked with `scripts/count.py`, and the stated counts match.
+- Every post is within its platform limit, measured on the exact text, and the stated counts match.
 - The first line works on its own and fits the preview length.
 - Every story, number, client and result comes from the creator or is a `[placeholder]`.
 - No engagement bait; one clear takeaway or call to action per post.

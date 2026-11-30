@@ -4,7 +4,7 @@ description: "Writes and fixes a creator's Instagram profile: a searchable name 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Instagram bio and profile
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## Quick requests
@@ -44,7 +44,7 @@ If something is missing, write with clear `[placeholders]` rather than asking a 
 
 ## 2. Name field
 
-Search gives the name field and the handle the most weight (it also reads the bio and captions). Use `Name | keyword`, where the keyword is what the target follower would type ("Lena | Budget Travel"). Keep it readable, not stuffed, and within the reference limit: check every suggestion with `scripts/count.py --limit <name limit> "…"` and never offer one over the limit.
+Search gives the name field and the handle the most weight (it also reads the bio and captions). Use `Name | keyword`, where the keyword is what the target follower would type ("Lena | Budget Travel"). Keep it readable, not stuffed, and within the reference limit: count every suggestion's exact characters and never offer one over the limit.
 
 If the handle is hard to spell or say, suggest 2–3 alternatives, but weigh what an established account would lose by changing it (tags, old links, recognition).
 
@@ -57,7 +57,7 @@ Write **3 options** in different styles:
 
 Each bio covers, in 3–4 short lines: the promise (what and for whom), credibility if there is any, and a next step pointing at the link ("Free meal plan ↓", "Brand enquiries: email below"). Every line must come from what the creator told you: posting days, formats and offers you're suggesting go in `[brackets]` for them to confirm. Never invent credentials, numbers or "as seen in". Keep keywords natural; write for humans first.
 
-Run `scripts/count.py --file bios.txt --limit <bio limit>` (one bio per block) and report the exact counts.
+Count each bio's exact final text, line breaks and emoji included (`len()` with code when you can), and report the counts.
 
 ## 4. Links and contact
 

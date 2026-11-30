@@ -4,7 +4,7 @@ description: "Prices creator work from real rate-card data: rate cards and quote
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Creator rates and quotes
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## Quick requests
@@ -50,15 +50,7 @@ Price them on top of creation with the starting points in `references/benchmarks
 
 ## 4. Build the quote
 
-Run the calculator so every line and total is consistent:
-
-```bash
-python3 scripts/quote.py --item "Instagram Reel" 600 --item "Story x3" 250 \
-  --usage-months 3 --exclusivity-months 2 --exclusivity-rate 0.15 \
-  --raw --bundle-discount 0.10 --currency USD
-```
-
-`python3 scripts/quote.py -h` lists every option. Quote 2–3 packages (e.g. organic only, + 3 months usage) so the brand has a choice other than no.
+Build the quote line by line with the formula in `references/benchmarks.md`, and compute it with code when you can so every line and total is exact: creation = the sum of the deliverable prices; paid usage = creation × 30% × months; exclusivity = creation × monthly rate × months; raw footage = creation × 50%; a bundle discount comes off the subtotal. Quote 2–3 packages (e.g. organic only, + 3 months usage) so the brand has a choice other than no.
 
 ## Output
 

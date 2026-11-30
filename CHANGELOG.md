@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 — 2026-11-30
+
+- Plugins are now text-only, as the Claude plugin directory requires: the bundled helper scripts (counter, quote calculator, transcript parser, YouTube checker, CSV summarizer) are replaced by written rules and formulas that Claude applies with its own code.
+- Test cases moved out of the plugins into `evals/<skill>/<case>/`, so installs carry only what Claude uses.
+
 ## 2.0.1 — 2026-11-30
 
 Fixes from the full v2 test run (81 cases, 387 checks: 98% with the skills vs 81% without):
@@ -18,7 +23,6 @@ Fixes from the full v2 test run (81 cases, 387 checks: 98% with the skills vs 81
 - Every skill now has a worked example (`references/examples.md`), a short answer for quick requests, and a "Before you send" checklist.
 - Shorter, sharper descriptions so each everyday request ("what should I post", "views down", "is this brand legit", "fix my bio") has one clear skill.
 - Date-sensitive platform facts moved into dated reference files; general advice trimmed.
-- `count.py` bundled in skills that state character, word or time counts.
 - tiktok-growth and tiktok-trends reworked; release pack zips renamed `pack-*.zip`.
 - README rewritten for creators: Claude.ai install first, example prompts, FAQ, updating.
 

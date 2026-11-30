@@ -4,7 +4,7 @@ description: "Reviews a creator's numbers from YouTube Studio, Instagram Insight
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Analytics review
@@ -22,7 +22,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## 1. Quick requests
@@ -39,13 +39,7 @@ Read numbers exactly as given. If a screenshot is unreadable or a metric is miss
 
 ## 3. Summarize
 
-For a CSV, run:
-
-```bash
-python3 scripts/summarize_posts.py posts.csv
-```
-
-It finds the usual columns, prints medians, rates per 1,000 views, and the top and bottom 20% by views and by engagement per view (`--metric shares` ranks by another column). For screenshots or typed numbers, build the same table by hand. Before calling a post an outlier or "normal", compare its per-1,000-view rates with the median.
+For a CSV, load it (with code if you can) and compute: the median of each metric; rates per 1,000 views for likes, comments, shares, saves and follows; and the top and bottom 20% of posts by views and by engagement per view. Read values like "12,400", "4.1K" and "1.2M" as numbers, accept `;` separators, and skip total rows. For screenshots or typed numbers, build the same table by hand. Before calling a post an outlier or "normal", compare its per-1,000-view rates with the median.
 
 ## 4. Read the right metrics
 

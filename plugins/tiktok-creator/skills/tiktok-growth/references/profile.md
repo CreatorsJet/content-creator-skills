@@ -5,7 +5,7 @@ Last verified: 2026-11. Limits change; the app shows them while typing.
 A profile has about 3 seconds to turn a viewer into a follower: who is this, what do I get, why follow now.
 
 - **Name field:** name plus the niche keyword ("Mia | Budget Travel"). It shows in search.
-- **Bio:** who it's for, what they get, why follow. Commonly cited limit: 80 characters (*unverified; the app shows it*). Write 3 options and give each one's character count (run `scripts/count.py --limit 80 "bio"`).
+- **Bio:** who it's for, what they get, why follow. Commonly cited limit: 80 characters (*unverified; the app shows it*). Write 3 options and give each one's character count (measure the exact text; with code, `len()`).
 - **Pinned videos (up to 3):** the best performer, a "what this account is" video, and episode 1 of a series.
 - **Playlists**, where available: group series so new followers can binge.
 - **Link:** personal accounts usually need 1,000+ followers for a clickable bio link. Business accounts can often add one sooner, but they only get the Commercial Music Library and can't join the Creator Rewards Program. *Sources disagree; check the app.* Without a link, use "link in comments" or a short URL written in the bio.

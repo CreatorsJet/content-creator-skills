@@ -18,7 +18,6 @@ plugins/<pack>/
   skills/<skill-name>/
     SKILL.md                        # required
     references/*.md                 # optional, loaded only when SKILL.md points to them
-    scripts/*.py                    # optional, Python 3 standard library only, no #! line
 evals/<skill-name>/<case-name>/     # test cases, kept outside the plugins so installs stay lean
 ```
 
@@ -61,7 +60,7 @@ metadata:
 - Each number lives in one place. Rates and multipliers live in `creator-rates/references/benchmarks.md`; other skills point there or give a one-line starting range.
 - Hand-offs use one form: "If the X skill is available, use it; otherwise [one-line fallback]." Never put a skill name inside an output template: templates are what the creator sees.
 - CreatorsJet connector tools are written `CreatorsJet:tool_name`.
-- Skills that state character, word or time counts bundle `scripts/count.py`, an identical copy of the root `scripts/count.py`.
+- **No scripts in plugins.** The Claude plugin directory accepts only Markdown, text, JSON, YAML and images from unverified organizations. Write formulas and checks as rules in SKILL.md or a reference ("characters = `len()` of the exact final text"), and Claude runs its own code to apply them.
 
 Every skill uses these sections in this order:
 

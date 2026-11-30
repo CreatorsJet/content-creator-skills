@@ -4,7 +4,7 @@ description: "Creates and critiques YouTube title and thumbnail packages that ea
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # YouTube title + thumbnail
@@ -20,7 +20,7 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 - Answer what was asked first. Use the full output only when the request calls for it.
 - Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
 - Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
-- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Never guess a count: measure it with code when you can (characters = `len()` of the exact final text, spoken runtime = spoken words ÷ 150 per minute), otherwise count carefully. Totals must add up and rankings must follow scores.
 - Present rules of thumb as starting points to test, not facts.
 
 ## Quick requests
@@ -42,7 +42,7 @@ List 3–5 angles that are true to the video: outcome, curiosity gap, stakes or 
 - Specific numbers and concrete nouns ("$347", "-18°C") beat vague words.
 - One emotional or curiosity element, not three. No all-caps titles.
 - Honest: the video pays off the title within the first minute. If the creator wants a claim the video doesn't support (e.g. "I quit my job" for a part-time video), explain the drop-off risk and offer true alternatives.
-- Count every title with `scripts/count.py` and show the exact count.
+- Count every title's exact characters and show the count.
 
 ## 3. Thumbnail concepts
 
@@ -81,7 +81,7 @@ Test: run A against [B or C] in Test & Compare; they differ in angle, not just c
 
 ## Before you send
 
-- Every character count was produced by `scripts/count.py` and every title is within the limit in `references/specs.md`.
+- Every character count was measured on the exact title and every title is within the limit in `references/specs.md`.
 - No thumbnail text repeats a word from its paired title, and each uses 3 words or fewer.
 - No title or thumbnail claims something the video doesn't show.
 - Any CTR advice compares with the creator's own baseline, not a generic percentage.
