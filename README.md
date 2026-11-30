@@ -174,7 +174,7 @@ Copy any skill folder from [`plugins/<pack>/skills/`](plugins) into your agent's
 | [tiktok-trends](plugins/tiktok-creator/skills/tiktok-trends) | Adapts trends and sounds to your niche (also for Reels and Shorts) | "What's trending, and how do I use it?" |
 | [tiktok-shop-affiliate](plugins/tiktok-creator/skills/tiktok-shop-affiliate) | Picks products and writes TikTok Shop videos that sell | "Which products should I promote on TikTok Shop?" |
 
-### 🤝 Brand Deal Skills: `brand-deals`
+### 🤝 Brand Deals for Creators: `brand-deals`
 
 | Skill | What it does | Try |
 |---|---|---|

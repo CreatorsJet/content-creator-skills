@@ -79,7 +79,7 @@
     },
     {
       "name": "brand-deals",
-      "displayName": "Brand Deal Skills",
+      "displayName": "Brand Deals for Creators",
       "description": "Brand deal skills from first pitch to paid invoice: media kit, pitching, rates and quotes, contract review, deal delivery (approvals, recap reports, invoices, late payments) and starting as a UGC creator.",
       "source": "./plugins/brand-deals",
       "category": "content-creation",

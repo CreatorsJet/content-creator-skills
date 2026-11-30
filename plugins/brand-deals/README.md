@@ -1,4 +1,4 @@
-# 🤝 Brand Deal Skills
+# 🤝 Brand Deals for Creators
 
 Brand deal skills from first pitch to paid invoice: media kit, pitching, rates and quotes, contract review, deal delivery (approvals, recap reports, invoices, late payments) and starting as a UGC creator.
 
