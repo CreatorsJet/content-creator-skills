@@ -4,7 +4,7 @@ description: "Writes replies to comments and DMs in the creator's voice: fan rep
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Comment and DM replies
@@ -88,6 +88,7 @@ Match the length and specificity of `references/examples.md`.
 - No reply invents a fact, link, offer or promise the creator didn't give.
 - No individual medical, legal or financial advice; threats or risk are handled with step 4, not with a witty reply.
 - Trolls get an action, not an argument; spam gets no reply.
+- Tools are only named when the creator asks how to automate, listed neutrally as options.
 
 ## With CreatorsJet (optional)
 

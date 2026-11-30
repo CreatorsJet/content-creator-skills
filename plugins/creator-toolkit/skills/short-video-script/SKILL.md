@@ -4,7 +4,7 @@ description: "Writes ready-to-film scripts for short vertical videos on TikTok, 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Short video script
@@ -94,6 +94,7 @@ Match the length and specificity of `references/examples.md`.
 - There's one idea, and a visual change at least every 4 seconds in the table.
 - Sponsored scripts contain no invented experience or result, and show the disclosure both spoken and on screen.
 - On-screen text cards are 8 words or fewer and make sense with the sound off.
+- The stated runtime comes from the spoken words actually in the script; if placeholders will add words, say the runtime depends on what they add. The hook is the first spoken or on-screen line of the script.
 
 ## With CreatorsJet (optional)
 

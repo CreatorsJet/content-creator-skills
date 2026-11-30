@@ -4,7 +4,7 @@ description: "Prices creator work from real rate-card data: rate cards and quote
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Creator rates and quotes
@@ -91,6 +91,7 @@ Match the length and specificity of `references/examples.md`.
 - [ ] There is a walk-away price for each option offered, and none is above a price you just quoted.
 - [ ] Usage and exclusivity are priced as separate lines with a duration, never folded into the post price.
 - [ ] Benchmarks are called self-reported list prices; nothing is presented as "the market rate".
+- [ ] Any benchmark you quote says where it comes from in a few words ("self-reported list prices from ~260 public rate cards"), and Story prices say whether they're per frame or per set.
 
 ## With CreatorsJet (optional)
 

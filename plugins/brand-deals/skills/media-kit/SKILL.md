@@ -4,7 +4,7 @@ description: "Writes the content and layout of a one-page creator media kit that
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Media kit
@@ -92,6 +92,7 @@ Then a one-line pitch the creator can reuse in emails, and the list of `[add: â€
 - [ ] Every audience or results claim traces back to the creator's own words or data.
 - [ ] Missing facts are `[add: â€¦]` placeholders, listed again at the end.
 - [ ] It fits one page, and the contact line is present.
+- [ ] Audience and results lines keep the creator's exact qualifiers ("mostly", "about") and add nothing they didn't say.
 
 ## With CreatorsJet (optional)
 

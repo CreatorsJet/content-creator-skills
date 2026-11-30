@@ -198,7 +198,15 @@ Claude always asks before changing anything in your account.
 
 ## How we test
 
-Every skill ships with test requests. In our last full run (v1.0, 72 real-world creator requests, each answered with and without the skills, then graded against written checks), answers with the skills passed **96% of checks against 81%** without them. The biggest gains were on hooks, Instagram growth, channel launches, captions and content plans.
+Every skill ships with test requests. In our latest full run (v2.0, 81 real-world creator requests across all 27 skills, each answered with and without the skills, then graded against 387 written checks), answers with the skills passed **98% of checks against 81%** without them. Without the skills, the most common failures were made-up prices, results and details, missing structure, and ignored platform limits.
+
+| Pack | With skills | Without |
+|---|---|---|
+| 🧰 Creator Toolkit | 98% | 77% |
+| ▶️ YouTube | 99% | 75% |
+| 📸 Instagram | 95% | 79% |
+| 🎵 TikTok | 98% | 84% |
+| 🤝 Brand Deals | 99% | 91% |
 
 The skills also follow some rules on every answer:
 - They never make up your stats, results, quotes, trends or email addresses.

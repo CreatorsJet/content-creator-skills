@@ -4,7 +4,7 @@ description: "Writes and fixes a creator's Instagram profile: a searchable name 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Instagram bio and profile
@@ -121,6 +121,7 @@ Quick fixes
 - Each bio line is something the creator told you, or sits in `[brackets]`; an option is only called "proof" if it contains real proof.
 - Each bio has a promise and a next step, and the three options really differ in style.
 - Only the sections the creator asked for are included.
+- Every stated character count is for the exact text shown in the answer, placeholders included as written; no bio or name field is over the limit.
 
 ## With CreatorsJet (optional)
 

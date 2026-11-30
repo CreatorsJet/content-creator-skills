@@ -4,7 +4,7 @@ description: "Writes filmable long-form YouTube scripts: hook options, a structu
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # YouTube script
@@ -91,6 +91,7 @@ Match the length and specificity of `references/examples.md`.
 - Every number or claim in the hooks is delivered in the script, and unsourced claims ("studies show", "99% accurate") are flagged, not asserted.
 - Sponsored videos have a spoken disclosure, a reminder to tick the paid-promotion setting, and placeholders for the creator's real experience.
 - Chapters follow the rules in `references/youtube-specs.md`.
+- A requested length is met with real spoken copy built from the brief; only lines that need the creator's own experience are placeholders. Counts and lists in the script agree with each other ("eight things" means eight items on screen).
 
 ## With CreatorsJet (optional)
 

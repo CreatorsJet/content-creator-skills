@@ -4,7 +4,7 @@ description: "Plans Instagram Story sequences frame by frame (daily stories, beh
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Instagram Stories
@@ -95,6 +95,7 @@ For multi-day plans, add a Day column. When the creator shares story insights, l
 - A launch plan includes the selling days, not only the run-up.
 - Every sponsored frame carries a disclosure, and the creator's experience is a placeholder unless they gave it.
 - Frame counts in the table match the stated count.
+- For daily ideas, include at least one low-effort option (one or two frames) next to the fuller sequences.
 
 ## Related skills
 

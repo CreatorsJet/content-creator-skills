@@ -4,7 +4,7 @@ description: "Helps creators earn as TikTok Shop affiliates: checks whether Shop
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # TikTok Shop affiliate
@@ -85,6 +85,7 @@ Claims check: ✅ ... / ⚠️ changed "..." to "..." because ...
 - No invented commission rates, ratings or sales figures.
 - Every claim is supported by the listing or the creator's experience; health products carry a safety note.
 - Disclosure is covered when the product was gifted or paid.
+- Health, beauty and supplement scripts contain no before/after or results claims, and none of the words "detox", "cure", "flat tummy" or weight-loss promises, unless the listing substantiates them. Results hooks ("I tried it for 7 days") only use the creator's real experience.
 
 ## Related skills
 

@@ -4,7 +4,7 @@ description: "Creates and critiques YouTube title and thumbnail packages that ea
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # YouTube title + thumbnail
@@ -85,6 +85,7 @@ Test: run A against [B or C] in Test & Compare; they differ in angle, not just c
 - No thumbnail text repeats a word from its paired title, and each uses 3 words or fewer.
 - No title or thumbnail claims something the video doesn't show.
 - Any CTR advice compares with the creator's own baseline, not a generic percentage.
+- Every title and thumbnail text describes only what actually happens in the video: no implied decisions, events or results the creator didn't describe ("maybe going part-time" never becomes "I quit").
 
 ## Related skills
 

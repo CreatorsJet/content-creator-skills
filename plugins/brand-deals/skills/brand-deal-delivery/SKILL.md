@@ -4,7 +4,7 @@ description: "Runs a brand deal from signature to payment: deliverables checklis
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Brand deal delivery
@@ -86,6 +86,7 @@ Match the length and specificity of `references/examples.md`.
 - [ ] Payment messages cite the actual invoice number, amount, due date and contract terms.
 - [ ] Nothing threatens public shaming or posting about the brand.
 - [ ] Dates in the checklist are in order and match the contract.
+- [ ] Payment chasers include the invoice number, amount, due date and payment details as placeholders, and suggest a quick DM or call to the contact alongside the email.
 
 ## With CreatorsJet (optional)
 

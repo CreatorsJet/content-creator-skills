@@ -4,7 +4,7 @@ description: "Helps creators land brand deals: brands that fit, the right contac
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Brand pitch
@@ -88,6 +88,7 @@ Match the length and specificity of `references/examples.md`.
 - [ ] Each pitch has a brand-specific first line and a concrete idea; none is a name-swapped template.
 - [ ] No email address, budget or "they're hiring creators" claim is invented.
 - [ ] A legit check gives a verdict in the first line and never tells the creator to log in or pay.
+- [ ] If the creator already shared a login or code with a suspected scammer, the answer starts with securing the account (change password, turn on two-factor, check login activity).
 
 ## With CreatorsJet (optional)
 

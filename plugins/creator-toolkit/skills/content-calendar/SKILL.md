@@ -4,7 +4,7 @@ description: "Plans what a creator should post: today's or this week's post idea
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Content pillars and calendar
@@ -80,6 +80,7 @@ Match the length and specificity of `references/examples.md`.
 - Every slot has a real hook, every date falls on the stated weekday, and rows are in date order.
 - Assumptions (currency, time zone, start date) are listed if you made any.
 - The plan serves the creator's stated goal, and anything you made up about them is a `[placeholder]`.
+- Every slot has a hook, open slots included (a suggested one they can swap), and hours in the batch plan match the cadence you set.
 
 ## With CreatorsJet (optional)
 

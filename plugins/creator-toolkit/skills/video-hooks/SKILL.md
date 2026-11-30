@@ -4,7 +4,7 @@ description: "Writes, scores and fixes video hooks as complete packages (spoken 
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Video hooks
@@ -92,6 +92,7 @@ Match the length and specificity of `references/examples.md`.
 - Each score shows all four criteria, totals add up, and the order follows the totals.
 - Spoken lines for short-form are about 2 seconds (run `scripts/count.py`); on-screen text is 8 words or fewer.
 - Each hook's payoff matches what the video actually delivers.
+- No rubric labels or internal wording ("stop 1", "full list of 10") in the reply; scores, if shown, are a simple column.
 
 ## Related skills
 

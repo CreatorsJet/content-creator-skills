@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.1 — 2026-11-30
+
+Fixes from the full v2 test run (81 cases, 387 checks: 98% with the skills vs 81% without):
+- TikTok Shop scripts for health, beauty and supplement products rule out before/after and "detox"-style claims.
+- Media kits keep the creator's exact wording about their audience; benchmarks say where they come from.
+- Instagram bio character counts are taken on the final text; every Stories day ends with one ask; daily Story ideas include a quick option.
+- Script runtimes come from the spoken words actually written; requested lengths are met with real copy; titles only describe what happens in the video.
+- Content calendars give every slot a hook and keep hours consistent.
+- Contract reviews always cover disclosure, indemnity and AI/likeness; payment chasers include invoice details; scam checks start with securing the account.
+
 ## 2.0.0 — 2026-11-30
 
 - Repo renamed to **content-creator-skills**; marketplace name `content-creator-skills`.

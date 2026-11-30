@@ -4,7 +4,7 @@ description: "Reviews influencer, sponsorship, UGC and brand partnership contrac
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Contract review (creator side)
@@ -73,6 +73,7 @@ Match the length and specificity of `references/examples.md`.
 - [ ] Every 🔴 item has specific replacement wording, not just "negotiate this".
 - [ ] Missing terms (payment date, kill fee, usage end date) are listed.
 - [ ] The email contains the actual wording and refers to no attachment you didn't create.
+- [ ] Even when clauses are missing, the review covers payment, usage, exclusivity, disclosure, indemnity, and AI or likeness rights.
 
 ## With CreatorsJet (optional)
 

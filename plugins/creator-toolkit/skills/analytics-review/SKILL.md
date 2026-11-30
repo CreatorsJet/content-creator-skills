@@ -4,7 +4,7 @@ description: "Reviews a creator's numbers from YouTube Studio, Instagram Insight
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Analytics review
@@ -88,6 +88,7 @@ Actions are concrete ("turn the 3 best tutorials into a Tuesday series"), not ge
 - The baseline is the median, and any outlier claim is backed by its rates.
 - Small samples are called signals to test, and confounders are named where they matter.
 - Exactly 3 actions, each concrete and measurable.
+- For a sudden drop, the checks include account status plus common penalty causes: reposted or watermarked videos, unoriginal content and automation tools.
 
 ## With CreatorsJet (optional)
 
