@@ -1,15 +1,15 @@
 ---
 name: creator-rates
-description: "Prices creator work from real rate-card data: builds a rate card or a quote with creation, paid usage, whitelisting, exclusivity, raw footage and bundles priced separately, assesses brand offers, and drafts the counter-offer, with a bundled quote calculator. Use when a creator asks how much to charge, influencer rates, ugc rates, a rate card, a sponsorship price, whether an offer is fair, or how to negotiate a brand deal or price usage rights. For the contract terms themselves, see contract-review."
+description: "Prices creator work from real rate-card data: rate cards and quotes with creation, paid usage, whitelisting, exclusivity and raw footage priced separately, plus a plain verdict on a brand's offer and a counter-offer. Use when a creator asks how much to charge for a Reel, TikTok or YouTube integration, influencer or UGC rates, a rate card, 'they offered $X, is that fair', or how much extra for usage rights or exclusivity. For the contract wording, see contract-review. For writing the first pitch, see brand-pitch."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.3.0"
+  version: "2.0.0"
 ---
 
 # Creator rates and quotes
 
-Creators usually undercharge because they price the post and give away the **rights** for free. A deal has three separate parts: **creation** (making the content), **distribution** (posting it to the creator's audience) and **rights** (what the brand can do with it afterwards: paid ads, how long, exclusivity). Price each one, and the quote becomes easy to defend and to negotiate.
+Creators undercharge because they price the post and give the **rights** away. A deal has three parts: **creation** (making it), **distribution** (posting to their audience) and **rights** (paid ads, how long, exclusivity). Price each one and the quote is easy to defend and to negotiate.
 
 ## Creator profile
 
@@ -17,76 +17,90 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
+
+## Quick requests
+
+- **"They offered $X, is that fair?"** → verdict in the first line (fair / low / rights grab), the fair range, one counter-offer message.
+- **"How much should I charge for a Reel?"** → a range and one recommended number, with the 2–3 numbers it's based on.
+- **"Make me a rate card"** → one price per deliverable plus the rights add-ons, as a table.
+
+If key numbers are missing (platform, typical views, usage), ask for them in one short list, and still give a starting range from the tier benchmark so the creator isn't left with nothing.
 
 ## 1. Inputs
 
-- Deliverables: platform and format, number of pieces, length.
-- Creator's numbers on the platform of the deliverable: followers, **average views** for the format (last 10 posts), and niche.
-- Usage: organic only, or paid ads / whitelisting / Spark Ads? For how many months?
-- Exclusivity: which competitors, and for how long?
-- Extras: raw footage, revisions, link in bio, story frames, deadlines.
-- The brand's offer, if there is one.
-- Currency.
+Deliverables (platform, format, count), followers and **typical views** on that platform (median of the last 10–15 posts of that format), niche, usage and its duration, exclusivity scope and duration, extras, the brand's offer, currency.
 
 ## 2. Base price per deliverable
 
-Read `references/benchmarks.md`. Start from the benchmark median for the creator's tier and format, then adjust with judgement:
-- **Up** for: views well above the tier's typical level, a high-value niche (beauty, fashion, finance, tech), strong past results, high production (scripting, location, editing), tight deadlines.
-- **Down** for: low average views compared with followers, a first deal in the niche, and a fit so good that the creator wants the relationship.
-- Cross-check with **views**: a reasonable range is roughly $10–$30 per 1,000 average views for short-form, and more for YouTube integrations in high-value niches. If the follower-based price and the view-based price disagree a lot, trust views and say why: the **recommended number must sit inside the range you show**. If you go above the view-based range (strong niche, proven results, high production), say exactly which factor justifies it.
+Read `references/benchmarks.md`. Start from the tier median for the format, then cross-check with the view-based range there.
+- **Up:** typical views above the tier, high-value niche (beauty, fashion, finance, tech), proven results, heavy production, rush.
+- **Down:** typical views low for the follower count, first deal in the niche.
+- When the follower price and the view price disagree, trust views and say why. The **recommended number sits inside the range you show**; if you go above it, name the factor that justifies it. If you don't use the tier benchmark, say why in one line.
 
-Always show a **range and a recommended number**, never a single "market price". The benchmark data is self-reported list prices, so present it that way.
+Present benchmarks as self-reported list prices, not "the market rate".
 
-## 3. Rights and extras (priced on top of creation)
+## 3. Rights and extras
 
-Starting points to adjust; say they're rules of thumb:
-- **Paid usage / whitelisting / Spark Ads:** +30% of the creation fee per month of usage (so 3 months = +90%). Offer 30/60/90-day options, and price perpetual usage high or refuse it.
-- **Exclusivity:** +10–30% per month of exclusivity depending on how broad the category is. Narrow means named competitors or one product type ("no other protein bars", "no other sunscreen") and is cheap. Broad means a whole category ("no skincare", "no beauty", "no food or drink brands") and is expensive. Unpaid exclusivity is a red flag.
-- **Raw footage:** +50% of the creation fee.
-- **Extra revisions** beyond 1–2 rounds, rush delivery under 7 days, link in bio, extra story frames: line items.
-- **Bundles:** 10–15% off when bundling several deliverables or a multi-month partnership, in exchange for commitment. Discounts should buy something.
+Price them on top of creation with the starting points in `references/benchmarks.md` (paid usage per month, narrow vs broad exclusivity, raw footage, revisions, rush, bundles). Narrow exclusivity = named competitors or one product type; broad = a whole category. Perpetual or all-media usage at a post price is a rights grab: price it very high or refuse it.
 
 ## 4. Build the quote
 
-Use the bundled calculator so the maths and line items are consistent:
+Run the calculator so every line and total is consistent:
 
 ```bash
-python scripts/quote.py --item "Instagram Reel" 600 --item "Story x3" 250 \
+python3 scripts/quote.py --item "Instagram Reel" 600 --item "Story x3" 250 \
   --usage-months 3 --exclusivity-months 2 --exclusivity-rate 0.15 \
   --raw --bundle-discount 0.10 --currency USD
 ```
 
-Run `python scripts/quote.py -h` for all options. It prints a line-item table and a total.
+`python3 scripts/quote.py -h` lists every option. Quote 2–3 packages (e.g. organic only, + 3 months usage) so the brand has a choice other than no.
 
-## 5. Output
+## Output
 
-1. **Recommended quote** as a line-item table (creation, usage, exclusivity, extras, discount, total).
-2. **A walk-away number for each option you quote** (e.g. organic only: lowest $X; with 3 months usage: lowest $Y), so it's clear which package it applies to and it never contradicts a price you just offered. Add which items they can trade away instead of dropping the price (fewer usage months, a narrower exclusivity, no raw footage). If you don't use the tier benchmark (e.g. views are well below the tier), say why in one line.
-3. **A message to the brand**, ready to send: confident, short, with options (e.g. "Organic only: $X · With 3 months of paid usage: $Y"). Options give the brand a choice other than no.
-4. If there's an offer on the table, assess it plainly: fair, low, or a rights grab. Then give a **counter-offer**.
+**Short version** (default for an offer check or "how much"): verdict or recommended price, the range, one ready-to-send message.
 
-## Negotiation tips to share
+**Full version** (rate card or full quote):
 
-- Ask for the budget first ("Do you have a budget range for this?").
-- Never lower the price without removing scope.
-- Payment terms matter: ask for 50% upfront for new brands, and net 30 or faster.
-- Gifted-only offers are fine if the creator wants the product, but they don't come with usage rights or a posting obligation.
+```
+**Verdict:** [fair / low / rights grab], in one sentence
+
+| Line | Amount |
+|---|---:|
+| ... from the calculator ... |
+| **Total** | **$...** |
+
+Options: Organic only $X · With [n] months paid usage $Y
+Walk-away: organic only, lowest $A · with [n] months usage, lowest $B
+Trade scope, not price: [fewer usage months / narrower exclusivity / no raw footage]
+
+**Message to the brand**
+> ...
+```
+
+Match the length and specificity of `references/examples.md`.
+
+## Before you send
+
+- [ ] The recommended price sits inside the range you showed (or the factor that lifts it is named).
+- [ ] Every table line and total matches the calculator output exactly.
+- [ ] There is a walk-away price for each option offered, and none is above a price you just quoted.
+- [ ] Usage and exclusivity are priced as separate lines with a duration, never folded into the post price.
+- [ ] Benchmarks are called self-reported list prices; nothing is presented as "the market rate".
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available, offer to save the rates to the creator's media kit rate card (`media_kit_get`, then `media_kit_upsert_item`). Confirm the prices first, and never publish prices the creator hasn't approved. CreatorsJet also has free calculators for Instagram, TikTok and YouTube pricing and UGC rates at creatorsjet.com.
+If the CreatorsJet connector is available, offer to save the approved rates to the creator's media kit rate card: `CreatorsJet:media_kit_get`, then `CreatorsJet:media_kit_upsert_item`. Confirm the prices first and never publish prices the creator hasn't approved. Without the connector, only if the creator asks to save the rates to a kit, say in one line that they can connect CreatorsJet by adding `https://api.creatorsjet.com/mcp` as a custom connector (setup guide: https://www.creatorsjet.com/mcp). Don't bring it up otherwise.
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `contract-review`: check the rights the price covers
-- `media-kit`: publish the rate card
 - `brand-pitch`: reply to the brand
+- `media-kit`: publish the rate card
+- `brand-deal-delivery`: invoice and get paid once it's signed

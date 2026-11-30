@@ -1,8 +1,8 @@
-# TikTok monetization and profile rules
+# TikTok monetization rules
 
 Last verified: 2026-11 (from third-party guides that cite TikTok's terms. TikTok's own pages were not all reachable.)
 
-These requirements change often and **vary by country**. Always tell the creator to confirm in **TikTok Studio → Monetization** (or Creator tools), which shows their real eligibility. When a number below is marked *unverified*, sources disagree. Present it as "commonly reported", never as fact.
+These requirements change often and **vary by country**. Always tell the creator to confirm in **TikTok Studio → Monetization** (or Creator tools), which shows their real eligibility. When a number below is marked *unverified*, sources disagree. Present it as "commonly reported", never as fact. Only mention the requirements relevant to the creator's question and country; don't recite the whole list.
 
 ## Creator Rewards Program (replaced the Creator Fund / Creativity Program)
 - Age 18+ (19+ in South Korea).
@@ -19,12 +19,10 @@ These requirements change often and **vary by country**. Always tell the creator
 - **LIVE Subscriptions:** 18+ plus a follower minimum. *Unverified: sources cite anywhere from 1,000 to 10,000 followers.* Check in the app.
 
 ## TikTok Shop affiliate
-See the `tiktok-shop-affiliate` skill (US: 18+, 1,000+ followers to self-apply; requirements differ by country).
+Only in countries where TikTok Shop runs (not Canada as of November 2026). US: 18+, 1,000+ followers to self-apply. Requirements differ by country.
 
-## Profile
-- **Clickable bio link:** personal accounts usually need 1,000+ followers. Business accounts can add a link without the follower minimum in many regions, but business accounts only get the Commercial Music Library and can't join the Creator Rewards Program. *Some sources disagree; check the app.*
-- **Bio length:** short (commonly cited as 80 characters). *Unverified; the app shows the limit while typing.*
-- Name field: searchable, so include the niche keyword.
+## What usually pays first
+For smaller creators, brand deals and TikTok Shop affiliate often earn before the Creator Rewards Program does.
 
 ## Sources consulted
 - ttcalculator.net/learn/creator-rewards-program/

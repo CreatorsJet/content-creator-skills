@@ -47,14 +47,26 @@ metadata:
 - Never invent numbers, quotes, timestamps, email addresses or stats about the creator. Mark placeholders clearly.
 - Plain language for creators: no jargon a non-marketer wouldn't know without explaining it.
 
-Every skill uses these sections in this order (headings can be adapted):
+- Cut general advice Claude already knows (basic lighting, "be consistent", generic negotiation tips). Keep what it wouldn't know: numbers, platform rules, scoring rubrics, scam signals, checks.
+- One term per concept across the collection. **Typical views** = the median views of the creator's last 10–15 posts of that format (never "average"). **Shares** covers sends.
+- Each number lives in one place. Rates and multipliers live in `creator-rates/references/benchmarks.md`; other skills point there or give a one-line starting range.
+- Hand-offs use one form: "If the X skill is available, use it; otherwise [one-line fallback]." Never put a skill name inside an output template: templates are what the creator sees.
+- CreatorsJet connector tools are written `CreatorsJet:tool_name`.
+- Skills that state character, word or time counts bundle `scripts/count.py`, an identical copy of the root `scripts/count.py`.
+
+Every skill uses these sections in this order:
 
 1. `# Title`, then 1–3 sentences on what a great result looks like and the most common mistake.
 2. `## Creator profile`, using exactly this text:
    > If `.agents/creator-profile.md` exists (or the user shared a creator profile earlier in the conversation), read it first and only ask for what's missing or specific to this task. If there's no profile and this task needs several facts about the creator, suggest setting up a creator profile once. Do this quietly: never tell the creator a profile file wasn't found.
-3. Workflow sections: inputs, numbered steps, output format with a template.
-4. `## With CreatorsJet (optional)`: only where it helps the creator (media kit, rates, brand deals, analytics). One short paragraph. Name the tools of the CreatorsJet connector if they're used, and confirm before any write. It must never be needed for the skill to work.
-5. `## Related skills`: a bullet list of skills to use next, by name.
+3. `## How to answer`, using exactly the block in `scripts/validate.py` (`HOW_TO_ANSWER`).
+4. Workflow sections: inputs, numbered steps. Start with **quick requests**: the most common narrow request and its short answer shape (e.g. "just a bio → 3 bios with character counts"), so narrow questions get narrow answers.
+5. `## Output`: a **short version** (the default for narrow requests) and a **full version** template, plus "Match the length and specificity of `references/examples.md`."
+6. `## Before you send`: a checklist of 3–5 checks specific to this skill (totals add up, counts run, placeholders where facts are missing…). It is a feedback loop: fix and re-check before answering.
+7. `## With CreatorsJet (optional)`: only where the connector does something the creator can't get otherwise (live media kit, profile from real accounts, saved rate card, sponsor search, deal requests, link-in-bio stats). One short paragraph naming `CreatorsJet:` tools, confirm before any write. Never needed for the skill to work. If the connector isn't available, mention it **only when the creator asks for that exact thing**, in one line: connect CreatorsJet by adding the server URL `https://api.creatorsjet.com/mcp` as a custom connector (setup guide: https://www.creatorsjet.com/mcp). Never bring it up unprompted, and never in skills where it adds nothing.
+8. `## Related skills`: starts with the line "Offer these to the creator as plain next steps, never by skill name." then a bullet list.
+
+`references/examples.md` is required: 1–2 worked examples, each a realistic request and the finished answer exactly as the creator should see it, at the target length (under 80 lines total). Use fictional creators and brands.
 
 ## Evals
 
@@ -70,7 +82,7 @@ evals/<case-name>/
 `prompt.md`:
 ```markdown
 ---
-tags: [creator-skills, <skill-name>]
+tags: [content-creator-skills, <skill-name>]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

@@ -1,15 +1,15 @@
 ---
 name: caption-and-hashtags
-description: "Writes platform-native captions and picks hashtags for Instagram, TikTok, YouTube Shorts, LinkedIn, X, Threads, Facebook and Pinterest: hook line, search keywords, one CTA, correct #ad disclosure and alt text. Use when a creator asks for a caption, caption ideas, an instagram caption generator, hashtags or a hashtag generator, a post description, alt text, or wants one post's text adapted for several platforms. For the video script itself, see short-video-script."
+description: "Writes captions and picks hashtags for Instagram, TikTok, Shorts, LinkedIn, X, Threads, Facebook and Pinterest: a hook line, search keywords, one call to action, correct #ad disclosure and alt text, and rewrites one post's caption for each platform. Use when a creator asks for a caption, caption ideas, hashtags, a post description, alt text, or 'caption this for TikTok and Instagram'. For the video script, see short-video-script. For a LinkedIn post, thread or newsletter written from scratch, see text-posts."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.2.0"
+  version: "2.0.0"
 ---
 
 # Caption and hashtags
 
-A caption has three jobs: **stop the scroll** (first line), **help search** (keywords the platform can read), and **drive one action** (save, comment, share, follow, click). Hashtags are now a minor discovery signal on most platforms; keywords in the caption, on-screen text and spoken audio matter more. Tell the creator this when they ask for "30 hashtags".
+A caption has three jobs: **stop the scroll** (first line), **help search** (keywords the platform can read), and **drive one action**. Hashtags are now a minor discovery signal; keywords in the caption, on-screen text and audio matter more. The common mistakes are a vague first line, three calls to action at once, and disclosure hidden at the end.
 
 ## Creator profile
 
@@ -17,77 +17,80 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
+
+## Quick requests
+
+- "Caption for this" → 2 variants for the named platform (or Instagram if none), each with hashtags and a character count.
+- "Hashtags for X" → the best 3–5 with one line on why. If they ask for 30, explain that fewer, specific tags work better (and Instagram's current cap is in the reference), then give 3–5; never list 30.
+- "Caption this for TikTok and Instagram" → one rewritten caption per platform, not the same text with different hashtags.
 
 ## 1. Inputs
 
-- What the post is (format: Reel, carousel, photo, TikTok, Short, text post) and what it shows or says. A transcript, the on-screen text or the image is ideal.
-- Platform(s).
-- Goal: reach, saves, comments, link clicks, sales, or a brand deliverable.
-- Creator voice: 2–3 past captions they liked, if possible.
-- Is it **sponsored, gifted or affiliate**? (If unknown and a brand is mentioned, ask.)
+What the post is and shows (a transcript, the on-screen text or the image is ideal), the platform(s), the goal (reach, saves, comments, clicks, sales, a brand deliverable), and whether it's **sponsored, gifted or affiliate** (if a brand is mentioned and you don't know, ask). Use the creator's past captions for voice if available.
 
 ## 2. Write
 
-Read `references/platforms.md` for the limits and norms of each target platform. Then for each platform:
+Read `references/platforms.md` for each platform's limits, the visible-before-"more" length and the hashtag rules. Then:
 
-1. **Hook line.** It's the only part visible before "more" (about 125 characters on Instagram, about 210 on LinkedIn). Make it specific, use tension or a benefit, and don't start with "In this video".
-2. **Body.** Add value the visual doesn't give (the steps, the backstory, the "why"). Use line breaks for skimming. Match the platform's length norm.
-3. **Keywords.** Work in 1–3 phrases people would search for ("easy high protein breakfast") in natural sentences. This is the main lever for TikTok and Instagram search.
-4. **CTA.** One clear ask that fits the goal ("Save this for your next trip", "Comment 'GUIDE' and I'll send it"). Only use comment-keyword CTAs if the creator really sends the thing, manually or with a DM automation.
-5. **Hashtags.** 3–5 that are specific: one broad niche tag, 2–3 specific topic tags, optionally one community or branded tag. Skip banned, spammy or irrelevant trending tags.
+1. **Hook line**: everything that shows before "more". Specific, with tension or a benefit. Never "In this video".
+2. **Body**: what the visual doesn't give (steps, backstory, the why), with line breaks, at the platform's length norm.
+3. **Keywords**: 1–3 phrases people search for, in natural sentences. This is the main lever for TikTok and Instagram search.
+4. **One call to action** per caption, matched to the goal. Use "comment WORD and I'll send it" only if the creator really sends it (by hand or with a DM automation).
+5. **Hashtags**: 3–5 specific ones (one broad niche tag, 2–3 topic tags, optionally one community or branded tag), within the platform's cap.
 
-Give **2–3 caption variants** of different styles (short and punchy, story, value list) unless the user asks for one.
+First-person details the creator didn't give (places, results, how long something took) go in `[brackets]`.
 
 ## 3. Sponsored, gifted and affiliate posts
 
-Disclosure is the creator's legal responsibility in most countries (FTC in the US, ASA/CAP in the UK, ARPP and the 2023 influencer law in France, and similar rules elsewhere):
-- Put the disclosure **at the start of the caption** or in the hook line, not hidden after "more" or among the hashtags. Use "#ad" / "Ad" / "Paid partnership with @brand"; for gifted posts, "Gifted by @brand".
-- **Also turn on the platform's paid-partnership label** (Instagram/Facebook "Paid partnership", TikTok "Content disclosure", YouTube "includes paid promotion"). The label alone may not be enough in every country, so keep the text disclosure too.
-- Mark affiliate links as affiliate links.
-- Check the brand brief for required tags, @mentions, links or wording, and include them exactly.
-
-This is general guidance, not legal advice. When the creator is unsure about a specific country's rules, say so.
+- Disclosure goes **at the start of the caption** or in the hook line, never only after "more" or among the hashtags: "#ad", "Ad", "Paid partnership with @brand"; for gifted, "Gifted by @brand". Mark affiliate links as affiliate.
+- Remind them to switch on the platform's paid-partnership label as well; the label alone may not be enough everywhere (country rules are in the reference).
+- Include the brief's required tags, @mentions and links exactly, and invent no offer details (codes, discounts, links) the brief doesn't give.
+- This is general guidance, not legal advice.
 
 ## 4. Alt text
 
-For image posts, offer alt text: 1–2 sentences describing what's in the image for someone who can't see it. No hashtags, and don't start with "image of".
+For image posts: 1–2 sentences describing what's in the image. No hashtags, and don't start with "image of".
 
-## 5. Output
+## Output
+
+Short version (default):
 
 ```
-### Instagram — variant 1 (recommended)
+Variant 1 (recommended)
 [caption]
 
-Hashtags: #... #... #...
-Alt text: ...
-Characters: n / 2,200
+#tag #tag #tag
+[n] characters · Alt text: …
 
-### TikTok — variant 1
-...
+Variant 2
+…
 ```
 
-When adapting one post for several platforms, rewrite each one for the platform rather than pasting the same text with different hashtags.
+Full version (several platforms or a brand post): one block per platform, each with its own caption, hashtags, character count against that platform's limit, and the disclosure line first for sponsored posts.
 
-## Common mistakes
+Match the length and specificity of `references/examples.md`.
 
-- Each caption variant gets exactly one call to action. In first-person captions, put trip details, results or experiences the creator didn't give in `[brackets]`.
-- If the creator asks for 30 hashtags, don't list 30. Explain the current limit and give the best 3–5.
+## Before you send
+
+- Each caption has exactly one call to action.
+- Character counts come from `scripts/count.py`, and each caption is within its platform's limit; hashtags are within the cap.
+- Sponsored, gifted or affiliate captions show the disclosure before "more".
+- No first-person detail, result or offer appears that the creator or brief didn't give.
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available and the post is a brand deliverable, offer to add it to the creator's media kit portfolio or the campaign once it's live.
+If the CreatorsJet connector is available and the post is a brand deliverable, offer to add it to the creator's media kit portfolio once it's live (`CreatorsJet:media_kit_get`, then `CreatorsJet:media_kit_upsert_item`, after confirming).
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `short-video-script`: the script the caption goes with
 - `video-hooks`: stronger first lines
 - `content-calendar`: plan the posts
+- `text-posts`: longer LinkedIn posts, threads and newsletters

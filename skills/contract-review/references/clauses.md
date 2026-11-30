@@ -65,3 +65,6 @@ Go through every section. "Creator-friendly" is the position to aim for; "accept
 
 ## Gaps to check
 Fee · payment date · deliverable specs · posting window · usage type and duration · exclusivity scope and duration · kill fee · number of revisions · approval timeline · who supplies the product and returns · gifted product tax note (tell the creator to check with an accountant).
+
+## When to recommend a lawyer (rule of thumb)
+Recommend a lawyer who works with creators when the fee is high (roughly over $5,000 or local equivalent), when exclusivity runs longer than about 3 months or covers a whole category, or when the contract touches likeness, voice or AI rights. A plain-language review is still useful before that conversation.

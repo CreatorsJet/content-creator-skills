@@ -1,15 +1,15 @@
 ---
 name: youtube-video-ideas
-description: "Generates YouTube video ideas grounded in real demand instead of brainstorming in a vacuum: mines the creator's own top videos and comments, competitor outlier videos, YouTube autocomplete and community questions, scores each idea on demand, fit, packaging potential and effort, and returns a ranked idea bank with a title and thumbnail seed for each. Use when a creator asks for YouTube video ideas, youtube shorts ideas, what to film next, content ideas for their channel, how to find video topics, or has run out of ideas. For a whole new channel concept, see youtube-channel-launch. For a monthly posting plan across platforms, see content-calendar."
+description: "Finds YouTube video ideas backed by evidence (the creator's own winners, outlier videos on peer channels, autocomplete and viewer questions), scored and ranked, each with a title and thumbnail seed. Use when a creator asks for YouTube video ideas, YouTube Shorts ideas, what to film next for their channel, or has run out of ideas for their YouTube channel (ideas, not scripts). For 'what should I post' across platforms or a posting plan, see content-calendar. For a brand-new channel concept, see youtube-channel-launch."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.2.0"
+  version: "2.0.0"
 ---
 
 # YouTube video ideas
 
-The best ideas aren't brainstormed. They're **found**: in what already works on the creator's channel, in videos that beat their channel's usual views, and in the exact questions viewers ask. A good idea bank lists ideas that are proven to have demand, that fit the creator, and that already have a clear title and thumbnail. The common mistakes are listing generic topics ("morning routine") and inventing search volumes to make ideas look validated.
+The best ideas aren't brainstormed, they're **found**: in what already works on the creator's channel, in videos that beat a channel's usual views, and in the exact questions viewers ask. A good idea bank lists ideas with real evidence of demand, a fit with the creator, and a clear title and thumbnail. Generic topics ("morning routine") and invented search volumes are the two things to avoid.
 
 ## Creator profile
 
@@ -17,84 +17,75 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
+
+## Quick requests
+
+- **"Give me 10 ideas" / "I'm out of ideas"** → a ranked table of the number asked for (default 10 long-form or 15 Shorts), the top 3 to film next, and one line on how to validate them.
+- **"Shorts ideas"** → include at least one repeatable series format.
 
 ## 1. Inputs
 
-- Channel niche and target viewer.
-- Long-form, Shorts or both, and how many ideas they want (default: 20 long-form, or 30 Shorts).
-- **Their own data, if they have it:** top 10 videos by views and by views per impression, and the search terms from YouTube Analytics (Reach → traffic source YouTube search; Research tab). A screenshot or CSV export is fine.
-- 3–5 channels they see as peers (similar size or a bit bigger) or competitors.
-- Anything to avoid (topics, formats, brands).
+Niche and target viewer · long-form, Shorts or both · how many ideas · their own data if they have it (top videos by views and by views per impression, and search terms from YouTube Analytics: traffic source "YouTube search" and the **Research** tab) · 3–5 peer channels · anything to avoid. With none of this, still answer: state your assumptions and label the ideas as not yet validated.
 
-If they have none of this, still work, but say that the ideas are less validated and suggest the 10-minute research below.
+## 2. Find evidence
 
-## 2. Mine the sources
+1. **Their own winners:** what the top videos share (topic, format, angle, length). Sequels, follow-ups and the same format on a new topic are the most reliable ideas.
+2. **Outliers:** peer-channel videos with views far above that channel's typical views (roughly 3× or more). Note the angle, not just the topic.
+3. **Search demand:** YouTube autocomplete on the core terms ("how to…", "…for beginners", "… vs", "best …"). It shows what people search, not volumes.
+4. **Viewer questions:** comments, Reddit and forum threads, DMs. Recurring questions make strong search videos.
+5. **Timing:** seasons, launches and news in the niche.
 
-Use as many of these as you can reach. With web access, search directly; without it, give the creator a short checklist and ask them to paste what they find.
+With web access, look directly; without it, give the creator a short checklist of where to look. Describe evidence in words ("asked in several comments on your last video"); never invent search volumes or view counts.
 
-1. **Their own winners:** what do their top videos have in common (topic, format, angle, length)? Do the same again, a follow-up, a part 2, or the same format on a new topic. This is the most reliable source.
-2. **Outliers:** videos on peer channels with views **far above that channel's usual level** (roughly 3× or more of their median). They show the topic or packaging was in demand, not just the channel. Note the angle, not just the topic.
-3. **Search demand:** YouTube autocomplete for the niche's core terms (type the term and note the suggestions, then try "how to [term]", "[term] for beginners", "[term] vs", "best [term]"). Autocomplete shows what people search; it doesn't give volumes.
-4. **Viewer questions:** comments on the creator's and peers' videos, Reddit and forum threads, Quora, and questions people ask in DMs. Recurring questions make strong search videos.
-5. **Timing:** seasonal moments, product launches, news in the niche, and trends worth adapting to the creator's angle.
+## 3. Score and rank
 
-Never invent search volumes or view counts. Describe each idea's evidence in words ("3 peer channels had outliers on this topic", "autocomplete suggests 'for beginners'", "asked in 12 comments on your last video").
+Score 1–5 each: **Demand** (evidence), **Fit** (only this creator could make it this way), **Packaging** (an obvious, honest title and thumbnail), **Effort** (5 = can film this week). Rank by Demand + Fit + Packaging, Effort as the tiebreaker, and sort the table by that total. Mark each idea **Search** (people look for it) or **Browse** (recommended, depends on packaging); a healthy bank mixes both.
 
-## 3. Score each idea
+A topic isn't an idea: "budget travel Japan" → "14 days in Japan for $1,200: every cost". Proven formats: tested it, X vs Y, beginner mistakes, best X for Y, how I [result] in [time], ranking, myth vs fact, challenge with stakes. Shorts: one idea per Short, a visual hook in the first second, ideally a repeatable series.
 
-Score each from 1 to 5:
-- **Demand:** the evidence above (5 = several independent signals).
-- **Fit:** the creator's expertise, access and audience (5 = only this creator could make it this way).
-- **Packaging:** can it be a strong title and thumbnail? (5 = obvious, curiosity-driving package).
-- **Effort:** the inverse of production cost (5 = film this week with what they have).
+## Output
 
-Rank by Demand + Fit + Packaging, with Effort as the tiebreaker. Mark each idea **Search** (people look for it, long tail value) or **Browse** (gets recommended, depends on packaging). A healthy bank mixes both.
+**Short version** (default): the ranked table and the top 3.
 
-## 4. Turn topics into video ideas
-
-A topic isn't an idea. An idea has an angle and a promise:
-- Topic: "budget travel Japan" → Idea: "I spent 14 days in Japan for $1,200 — exact costs".
-- Use proven formats: tested/tried it, X vs Y, beginner mistakes, best X for Y, how I [result] in [time], what I'd do differently, ranking, myth vs fact, challenge with stakes.
-
-For Shorts ideas: one idea per Short, a visual hook in the first second, and preferably a series format the creator can repeat ("Rating every … in 30 seconds").
-
-## 5. Output
+**Full version** (when they share data or ask for a bank):
 
 ```
-## Idea bank — [channel] · [date]
+## Idea bank: [channel]
 
-| # | Idea (working title) | Type | Evidence | D | F | P | E | Thumbnail seed |
-|---|---|---|---|---|---|---|---|---|
-| 1 | ... | Search | ... | 5 | 4 | 4 | 3 | [focal subject + 2–3 word text] |
+| # | Idea (working title) | Type | Evidence | D | F | P | E | Total | Thumbnail seed |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Top 3 to film next
-1. ... — why now
+1. ... (why now)
 
 ## Series to try
 - ...
+
+## How to check demand
+[one or two lines: Research tab, autocomplete, peer outliers]
 ```
 
-Also offer the bank as a CSV for Notion or Google Sheets.
+Offer a CSV for Notion or Google Sheets. If their analytics would sharpen the ideas, ask for it in one line at the end. Match the length and specificity of `references/examples.md`.
 
-## Common mistakes
+## Before you send
 
-- Don't list which sources you used or couldn't reach, or comment on how many ideas you gave. If the ideas would be stronger with their analytics, ask for it in one line at the end.
-- Sort the idea table by score, and make the top picks the highest-scored ideas. For each idea or batch, say how to validate it (search autocomplete, the Research tab, outlier videos, comments).
+- The table is sorted by total score, and the top 3 are the highest totals.
+- No search volume or view prediction appears that the creator didn't give.
+- Every idea is an angle with a promise, not a bare topic, and has evidence in words or is marked as unvalidated.
+- The answer says how to check demand (Research tab, autocomplete or peer outliers) and doesn't list sources you couldn't reach.
 
 ## With CreatorsJet (optional)
 
-If the creator wants brand deals, flag ideas with a natural sponsor fit (a product in use, a review, a comparison). These are easier to sell to brands. If the CreatorsJet connector is available, `sponsor_search_brands` can suggest brands for those ideas on plans that include the sponsor directory.
+If the creator wants brand deals, flag ideas with a natural sponsor fit (a product in use, a review, a comparison). With the CreatorsJet connector, `CreatorsJet:sponsor_search_brands` can suggest brands for those ideas on plans that include the sponsor directory.
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `youtube-title-thumbnail`: turn the top ideas into full packages
 - `youtube-script`: script the chosen idea

@@ -4,7 +4,7 @@
   dist/claude-ai/<skill>.zip      one zip per skill, for Claude.ai "Upload a skill"
   dist/plugins/<pack>/            standalone plugin folder per pack (with plugin.json,
                                   README.md, LICENSE) for Anthropic directory submission
-  dist/plugins/<pack>.zip         the same folder zipped ("Upload plugin")
+  dist/plugins/pack-<pack>.zip    the same folder zipped ("Upload plugin")
 
 Evals, caches and OS junk are left out. Standard library only.
 Usage: python3 scripts/build.py
@@ -103,7 +103,7 @@ def main():
         for f in files:
             if f.suffix.lower() not in IMAGE_EXT and f.stat().st_size > MAX_TEXT_BYTES:
                 problems.append(f"{p['name']}: {f.relative_to(pdir)} is over 256 KiB")
-        zip_dir(pdir, DIST / "plugins" / f"{p['name']}.zip", ".")
+        zip_dir(pdir, DIST / "plugins" / f"pack-{p['name']}.zip", ".")
 
     n_skills = len(list((DIST / "claude-ai").glob("*.zip")))
     print(f"Built {n_skills} skill zips in dist/claude-ai and {len(mp['plugins'])} plugins in dist/plugins")

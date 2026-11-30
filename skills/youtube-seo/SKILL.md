@@ -1,15 +1,15 @@
 ---
 name: youtube-seo
-description: "Optimises YouTube videos for search: target query, SEO title options, a ready-to-paste description with chapters and links, tags and hashtags, checked by a bundled metadata validator. Use when a creator asks about YouTube SEO, a youtube description generator, youtube tags generator, chapters or timestamps, keywords for a video, or why a video doesn't show up in search. For click-focused titles and thumbnails, see youtube-title-thumbnail."
+description: "Gets YouTube videos found in search: picks the target query and writes title options, a ready-to-paste description with chapters and disclosures, and tags, all checked against YouTube's limits. Use when a creator asks about YouTube SEO, a YouTube description or tags, chapters or timestamps, keywords for a video, or why a video doesn't show up in search. For click-focused titles and thumbnails, see youtube-title-thumbnail."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
 # YouTube SEO
 
-YouTube ranks search results mainly on **relevance** (does the metadata and the video itself match the query?) and **satisfaction** (do searchers click and keep watching?). Metadata only gets a video into consideration; the title and thumbnail have to win the click, and the video has to hold attention. Set that expectation with the creator: SEO helps search-driven videos (tutorials, reviews, "how to") much more than browse-driven ones (vlogs, challenges).
+YouTube ranks search results on **relevance** (do the metadata and the video match the query?) and **satisfaction** (do searchers click and keep watching?). Metadata only gets a video considered; the title and thumbnail win the click and the video holds attention. SEO helps search-driven videos (tutorials, reviews, "how to") far more than browse-driven ones (vlogs, challenges), so say which this is.
 
 ## Creator profile
 
@@ -17,97 +17,87 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
 
-## 1. Find the target query
+## Quick requests
 
-1. From the topic, list 5–10 ways a viewer would actually phrase it ("how to edit reels on iphone", "capcut tutorial for beginners").
-2. Pick **one primary query** and 2–4 related ones. Prefer specific, intent-rich phrases over broad words ("budget travel japan 2 weeks" over "japan").
-3. If you have web search, check what currently ranks for the primary query and note the gap this video can fill: newer, more specific, a better format, or a different angle. If you can't search, say the keyword choice is based on judgement and suggest the creator check YouTube's search autocomplete.
+- **"Just tags"** → 5–15 tags led by the primary query, with the total character count.
+- **"Write my description"** → the full description only, with chapters from their real timestamps or `[mm:ss]` placeholders.
+- **"Check my title / description / tags"** → what breaks YouTube's rules (exact counts), then the fixed version.
 
-Don't invent search volumes. If the creator has YouTube Analytics, the **Research** tab and "Traffic source: YouTube search" terms are the best data available.
+## 1. Target query
+
+1. List 5–10 ways a viewer would phrase the topic ("how to edit reels on iphone", "capcut tutorial for beginners").
+2. Pick **one primary query** and 2–4 related ones; specific, intent-rich phrases beat broad words.
+3. With web search, check what ranks and the gap this video fills (newer, more specific, better format). Without it, base the choice on judgement and tell the creator to check YouTube autocomplete.
+
+Never invent search volumes. The creator's best data is YouTube Studio's **Research** tab and their "YouTube search" traffic-source terms.
 
 ## 2. Title
 
-Write 3 options that put the primary query (or a close natural variant) in the title, ideally near the start, while still reading as a title a person would click. If the `youtube-title-thumbnail` skill is available, use it for the curiosity and packaging side.
+3 options with the primary query (or a natural variant) near the start, still readable as a title a person would click. If the title and thumbnail skill is available, use it for the curiosity side; otherwise keep one clear benefit in the title.
 
 ## 3. Description
 
-Structure:
-1. **First 1–2 lines** (shown before "…more" and in search): restate the promise using the primary query in natural language. No link spam here.
-2. **2–4 sentence summary** with related queries worked in naturally. Write for people, not a keyword list; keyword stuffing can break YouTube's spam policies.
-3. **Chapters** (see rules below).
-4. **Resources and links:** products mentioned, related videos and playlists. Mark affiliate links as affiliate links.
-5. **Disclosure** if the video is sponsored, gifted or contains affiliate links.
-6. **Socials and contact:** a short block, including a business email or media kit link for brand deals.
-7. **Hashtags** (optional): 1–3 relevant ones. The first three can show above the title.
+1. **First 1–2 lines** (shown in search and before "…more"): the promise, using the primary query naturally. No links here.
+2. **2–4 sentences** with related queries worked in for people, not as a keyword list (stuffing can break spam policies).
+3. **Chapters** from the creator's real timestamps (rules in `references/youtube-limits.md`). Without a transcript or timestamps, use `[mm:ss]` placeholders and say so; never invent times.
+4. **Links:** products, related videos, playlists. Mark affiliate links as affiliate links.
+5. **Disclosure** if sponsored, gifted or with affiliate links.
+6. **Contact:** a business email or media kit link.
+7. **Hashtags** (optional): 1–3.
 
-Limits: description up to 5,000 characters. If a video has more than 60 hashtags, YouTube ignores all of them.
+## 4. Tags
 
-## 4. Chapters
+Tags play a minimal role in discovery; they mostly help with misspellings and variants. Give 5–15, led by the primary query, then variants, misspellings and brand or product names, within the total limit in `references/youtube-limits.md`.
 
-- The first timestamp must be **0:00**.
-- At least **3** timestamps, in ascending order.
-- Each chapter at least **10 seconds** long.
-- Name chapters with words people search for ("How to set up the tripod") rather than labels ("Part 2").
-- If the creator gives a transcript, take real timestamps from it. Never invent timestamps; leave placeholders like `[mm:ss]` and say so.
+## 5. Check before handing over
 
-## 5. Tags
+If you can run code, save `{"title": "...", "description": "...", "tags": [...]}` as JSON and run `python3 scripts/check_metadata.py metadata.json` yourself; fix everything it reports. Never ask the creator to run it and don't mention it. Without code, check the same rules by counting carefully.
 
-YouTube says tags play a minimal role in discovery. They mainly help with common misspellings and variants. Give 5–15 tags: the primary query, its variants, misspellings and the brand/product name. All tags together must fit in **500 characters**.
+**Shorts:** put the query in the title, add 1–3 hashtags, and say and show the keyword early in the video.
 
-## 6. Check before publishing
+## Output
 
-If you can run code, save the metadata as JSON and run the checker yourself (never ask the creator to run it, and don't mention it in the answer; just fix what it reports):
+**Short version:** just the part asked for, as in Quick requests.
 
-```bash
-python scripts/check_metadata.py metadata.json
-```
-
-with `metadata.json` like:
-```json
-{"title": "...", "description": "...", "tags": ["...", "..."]}
-```
-
-It checks title length, description length, chapter rules, hashtag count and the tags' character total. If you can't run code, check the same rules by counting carefully.
-
-## 7. Output
+**Full version:**
 
 ```
-Primary query: ...      Related: ..., ...
+Primary query: ... · Related: ..., ...
 Video type: search-driven / browse-driven
 
 ## Title options
-1. ... (n chars)
+1. ... ([n] characters)
 
 ## Description
-[full ready-to-paste description]
+[ready-to-paste description]
 
-## Tags
+## Tags ([n] characters in total)
 tag1, tag2, ...
 
-## Checker result
-[pass / fixes made]
-
 ## After publishing
-- Pin a comment that adds value (a resource or question), not just "thanks".
-- Add the video to a relevant playlist (playlists can rank too).
-- After 7 days check: impressions from search, CTR, average view duration. Low CTR → fix title/thumbnail. Low retention → the intro doesn't match the query's intent.
+- Pin a comment that adds a resource or asks a question.
+- Add the video to a relevant playlist.
+- After 7 days, check search impressions, click-through rate and average view duration: low clicks → change title or thumbnail; early drop-off → the intro doesn't answer the query.
 ```
 
-## Shorts
+Match the length and specificity of `references/examples.md`.
 
-Shorts get some search traffic too: put the query in the title, add 1–3 hashtags, and say the keyword out loud and show it on screen early, since YouTube can read both.
+## Before you send
+
+- Title, description, hashtags and tags pass the checks in `references/youtube-limits.md` (checked with the bundled checker when you can run code), with exact counts shown.
+- Chapters use only the creator's real timestamps, or clearly marked placeholders.
+- The primary query appears in the first title option and the first line of the description.
+- Affiliate, gifted or sponsored content is disclosed, and no search volume is stated that the creator didn't give.
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `youtube-title-thumbnail`: the click side of the title
 - `video-repurposing`: get chapter timestamps from a transcript

@@ -1,17 +1,17 @@
 ---
 name: contract-review
-description: "Reviews influencer, sponsorship, UGC and brand partnership contracts from the creator's side: flags risky clauses (usage rights, perpetual licences, whitelisting, exclusivity, payment terms, kill fees, revisions, AI and likeness rights), explains them in plain language, and drafts redlines and an email to the brand. Not legal advice. Use when a creator shares a contract, agreement, SOW or brief with terms, asks if a contract is fair or what to watch out for, wants an influencer contract template, or needs to negotiate terms. For pricing the deal, see creator-rates."
+description: "Reviews influencer, sponsorship, UGC and brand partnership contracts from the creator's side: flags risky clauses (usage rights, exclusivity, payment, kill fees, revisions, AI and likeness rights) in plain language, with replacement wording and an email to the brand. Not legal advice. Use when a creator shares a contract, agreement, SOW or brief with terms, asks if it's safe to sign or what to watch out for, or wants a creator contract template. For pricing the deal, see creator-rates. For a brand that hasn't paid, see brand-deal-delivery."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.3.0"
+  version: "2.0.0"
 ---
 
 # Contract review (creator side)
 
-Brand contracts are written by the brand to protect the brand. The clauses that cost creators the most are rarely the price. They're **rights** (how long and where the brand can use the content and the creator's face), **exclusivity** (deals the creator can't take), and **payment** (when, and whether the creator gets paid at all if the brand cancels).
+Brand contracts protect the brand. What costs creators most is rarely the price: it's **rights** (how long and where the brand can use the content and the creator's face), **exclusivity** (deals they can't take) and **payment** (when, and whether they're paid if the brand cancels).
 
-**This is not legal advice.** Say that once, briefly, at the start. For high-value deals (roughly over $5,000), long exclusivity, or anything about likeness or AI rights, recommend a lawyer who works with creators. Don't refuse to help; a plain-language review is valuable even when a lawyer looks at it afterwards.
+**This is not legal advice.** Say so once, briefly, at the start, then help fully. `references/clauses.md` says when to also recommend a lawyer.
 
 ## Creator profile
 
@@ -19,71 +19,69 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
+
+## Quick requests
+
+- **One clause pasted ("is this ok?")** → verdict on that clause, what it means in practice, replacement wording. No full report.
+- **"Can you check my contract?" with nothing attached** → ask for the full text plus what was agreed by email (fee, deliverables, dates), and name the 3 clauses that matter most so they know what to look for.
+- **"I need a contract template"** → a simple creator-friendly agreement covering the categories in `references/clauses.md`, with a note to have it checked for their country.
 
 ## 1. Get the document
 
-Ask for the full contract (PDF, DOCX or pasted text) plus what was agreed informally (price, deliverables, dates). Many problems are gaps between the email and the contract. If attachments are mentioned but missing (SOW, brief, brand guidelines), ask for them because they're part of the deal.
+Full contract plus what was agreed informally. Many problems are gaps between the email and the contract. If the contract mentions attachments that weren't shared (SOW, brief, guidelines), ask for them: they're part of the deal.
 
 ## 2. Review
 
-Read `references/clauses.md` and go through every category in it. For each issue found:
-- **quote** the clause (or its section number),
-- explain in plain words what it means for the creator in practice ("the brand can run your face in ads forever without paying more"),
-- rate it: 🔴 must change, 🟠 negotiate, 🟢 fine/standard,
-- propose **specific replacement wording**.
+Go through every category in `references/clauses.md`. For each issue: quote the clause or its number, say what it means in practice ("the brand can run your face in ads forever without paying more"), rate it 🔴 must change / 🟠 negotiate / 🟢 standard, and give **specific replacement wording**. Flag what's missing (payment date, kill fee, revision limit, usage end date, approval timeline) and any mismatch with what was agreed.
 
-Also flag what's **missing**: no payment date, no kill fee, no limit on revisions, no usage end date, no approval process for content changes.
+Prioritise: brands accept 3 clear asks more easily than 15. 🔴 first; mark the 🟠 items the creator can trade away. Contracts hold personal details: never repeat bank details, addresses or ID numbers.
 
-Compare with what was agreed: price, deliverables, dates. Flag any mismatch.
+## Output
 
-## 3. Output
+**Short version** (one clause or a quick "is this ok"): verdict, plain meaning, replacement wording.
+
+**Full version:**
 
 ```
 ⚠️ Plain-language review, not legal advice.
 
-## Summary
-[2–3 sentences: overall verdict and the 3 most important changes]
+**Summary:** [overall verdict and the 3 most important changes]
 
-## Deal at a glance
-Fee · Deliverables · Posting dates · Usage (type/duration/channels) · Exclusivity · Payment terms · Kill fee · Revisions
+**Deal at a glance:** Fee · Deliverables · Posting dates · Usage (type, duration, channels) · Exclusivity · Payment terms · Kill fee · Revisions
 
-## Issues
-| # | Clause | What it means | Risk | Suggested change |
+| # | Clause | What it means | Risk | Suggested wording |
 |---|---|---|---|---|
 
-## Missing terms to add
-- ...
+**Missing terms to add:** ...
 
-## Email to the brand
-[Short, friendly, firm email that lists the requested changes and puts the price on any rights the brand wants to keep. Example: "Happy to grant 90 days of paid usage for +$X; perpetual usage isn't something I offer."]
+**Email to the brand**
+> [friendly, firm; the requested changes written out in full; a price on any extra rights they want to keep]
 ```
 
-In the email, put the proposed wording in the email itself (or in a list the creator can paste). Don't refer to an attached or marked-up version unless you actually produced that file.
+Leave "Deal at a glance" items out if the creator only shared part of the contract, rather than filling them with "not given". Put proposed wording in the email itself; never refer to an attachment you didn't produce.
 
-Prioritise. Brands accept 3 clear asks more easily than 15. Put the 🔴 items first, and note the 🟠 items the creator can trade away.
+Match the length and specificity of `references/examples.md`.
 
-## 4. Templates
+## Before you send
 
-If the creator asks for a contract template rather than a review, draft a simple creator-friendly agreement covering the categories in `references/clauses.md`, using the creator's preferred terms (usage limited by time, 50% upfront, kill fee, 2 revision rounds), and recommend a lawyer review it for their country.
-
-## Privacy
-
-Contracts contain personal and commercial details. Use them only for this review, and don't repeat bank details, addresses or ID numbers back in the output.
+- [ ] The not-legal-advice line appears once, at the top, and the review still answers fully.
+- [ ] Every 🔴 item has specific replacement wording, not just "negotiate this".
+- [ ] Missing terms (payment date, kill fee, usage end date) are listed.
+- [ ] The email contains the actual wording and refers to no attachment you didn't create.
 
 ## With CreatorsJet (optional)
 
-If the fee needs re-pricing because of rights or exclusivity, use the `creator-rates` skill. If the CreatorsJet connector is available and the deal comes from a deal request, offer to update its stage with `deal_request_update` once it's signed.
+If the CreatorsJet connector is available and the deal came in through the creator's media kit, offer to move it to the right stage with `CreatorsJet:deal_request_update` once it's signed. Confirm before updating.
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `creator-rates`: re-price rights and exclusivity
 - `brand-pitch`: reply to the brand
+- `brand-deal-delivery`: deliver, invoice and get paid after signing

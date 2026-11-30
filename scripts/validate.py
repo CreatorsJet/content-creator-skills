@@ -17,6 +17,8 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 RESERVED_PLUGIN_PREFIXES = ("claude-", "anthropic-", "anthropics-", "cc-plugin-")
 RESERVED_NAMES = {"claude", "anthropic", "claude-code", "agent-skills", "anthropic-agent-skills", "claude-plugins-official"}
 PROFILE_LINE = "If `.agents/creator-profile.md` exists"
+HOW_TO_ANSWER = "## How to answer\n\n- Answer what was asked first. Use the full output only when the request calls for it.\n- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.\n- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.\n- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.\n- Present rules of thumb as starting points to test, not facts.\n"
+RELATED_LINE = 'Offer these to the creator as plain next steps, never by skill name.'
 
 errors, warnings = [], []
 
@@ -103,8 +105,30 @@ def check_skill(skill_dir, all_names):
         err(where, f"SKILL.md body is {lines} lines (keep under 500)")
     if name != "creator-profile" and PROFILE_LINE not in body:
         err(where, "missing the standard '## Creator profile' section")
+    if HOW_TO_ANSWER not in body:
+        err(where, "missing the standard '## How to answer' block (see HOW_TO_ANSWER)")
+    for section in ("## Output", "## Before you send"):
+        if section not in body:
+            err(where, f"missing '{section}' section")
+    if "## Common mistakes" in body:
+        err(where, "'## Common mistakes' is replaced by '## Before you send'")
+    if not (skill_dir / "references" / "examples.md").exists():
+        err(where, "missing references/examples.md (worked example)")
+    if len(d) > 600:
+        warn(where, f"description is {len(d)} chars; aim for 300-550")
+    for block in re.findall(r"```.*?```", body, re.S):
+        for other in all_names:
+            if "-" in other and other in block:
+                err(where, f"output template names skill {other!r}; templates are what the creator sees")
+    local_count = skill_dir / "scripts" / "count.py"
+    if local_count.exists() and local_count.read_text() != (ROOT / "scripts" / "count.py").read_text():
+        err(where, "scripts/count.py differs from the root scripts/count.py")
+    if "scripts/count.py" in body.replace(HOW_TO_ANSWER, "") and not local_count.exists():
+        err(where, "mentions scripts/count.py but doesn't bundle it")
     if "## Related skills" not in body:
         err(where, "missing '## Related skills' section")
+    elif RELATED_LINE not in body.split("## Related skills", 1)[1]:
+        err(where, "Related skills must start with the standard line (RELATED_LINE)")
     else:
         related = body.split("## Related skills", 1)[1]
         for ref in re.findall(r"`([a-z0-9-]+)`", related):
@@ -113,7 +137,8 @@ def check_skill(skill_dir, all_names):
     for ref in re.findall(r"`([a-z0-9-]+)` skill", body):
         if ref not in all_names:
             err(where, f"body mentions unknown skill {ref!r}")
-    for path in set(re.findall(r"((?:references|scripts|assets)/[\w./-]+\.\w+)", body)):
+    own = body.replace(HOW_TO_ANSWER, "")
+    for path in set(re.findall(r"((?:references|scripts|assets)/[\w./-]+\.\w+)", own)):
         if not (skill_dir / path).exists():
             err(where, f"SKILL.md points to missing file {path}")
 

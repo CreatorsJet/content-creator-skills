@@ -24,3 +24,7 @@ Last verified: 2026-11. Platforms change these often. If the user says the app s
 - Specific number: "3 lighting setups under $50."
 - Contrarian: "You don't need more followers to get brand deals."
 - Direct address: "If you film on your phone, read this."
+
+## Disclosure rules (last verified: 2026-11)
+- US: FTC Endorsement Guides. UK: ASA / CAP Code. France: ARPP recommendations and the June 2023 influencer law. Similar rules exist across the EU and elsewhere.
+- Platform labels: Instagram/Facebook "Paid partnership", TikTok "Content disclosure", YouTube "Includes paid promotion". The label alone may not satisfy every country's rules, so keep a text disclosure too.

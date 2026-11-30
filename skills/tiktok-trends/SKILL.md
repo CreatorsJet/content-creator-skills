@@ -1,17 +1,15 @@
 ---
 name: tiktok-trends
-description: "Finds TikTok trends worth joining and adapts them to the creator's niche: where to look (TikTok Creative Center, the For You feed, search suggestions, trending sounds), a fit test to decide which trends to skip, 3 niche-specific adaptations per trend, and sound rules for sponsored or business content. Use when a creator asks about TikTok trends, trending sounds, trending audio, what's trending on TikTok, how to use a trend in their niche, trend ideas, or whether to jump on a trend. Also works for Reels and Shorts trends. For writing the full video script, see short-video-script. For a growth plan, see tiktok-growth."
+description: "Turns trends into videos for the creator's niche on TikTok, Instagram Reels and YouTube Shorts: a fit test, 3 niche adaptations with beats and on-screen text, and sound rules for sponsored posts. Also shows where to find what's trending. Use when a creator asks what's trending, about trending sounds or audio, whether to jump on a trend, or pastes a trend and asks for ideas. With no platform named, assume TikTok and Reels. For the full script, see short-video-script. For a growth plan, see tiktok-growth."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.2.0"
+  version: "2.0.0"
 ---
 
-# TikTok trends
+# Trends (TikTok, Reels, Shorts)
 
-Trends work when they help the creator's **own niche message** reach new people. Copying a trend that has nothing to do with the account brings views from the wrong audience and confuses the For You feed about who the account is for. The skill is less about finding trends than about **adapting** them fast and well.
-
-A trend only helps if it's real and current. Never invent trends, sounds or "what's viral this week". If you can't check live data, say so and teach the creator how to find trends, then adapt the ones they bring.
+A trend helps only when it carries the creator's **own niche message** to new people. Copying an off-niche trend brings views from the wrong audience and confuses the feed about who the account is for. The value here is **adapting** a real, current trend fast and well. Never invent trends, sounds or "what's viral this week".
 
 ## Creator profile
 
@@ -19,84 +17,86 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
 
-## 1. Find trends
+## 1. Quick requests
 
-If you have web access, check current sources and give the date and link for every trend you name. If you don't, give the creator this 10-minute routine and ask them to paste what they find:
+| Request | Answer shape |
+|---|---|
+| A pasted or described trend ("can I use this?") | The main path below: fit verdict, 3 adaptations, sound note. |
+| "What's trending?" / "top trending sounds" | With live web access: name only trends you found, each with source and date. Without it: don't list sounds; give the 4-step check from step 4 and offer to adapt what they find. |
+| "Can I use this song in a sponsored post?" | The sound rules in step 3 only. |
 
-1. **TikTok Creative Center** (ads.tiktok.com/business/creativecenter → Trends): trending hashtags, songs, creators and videos, filterable by country, industry and period. It shows whether a trend is **rising or already peaking**.
-2. **For You feed, with intent:** scroll the niche for 10 minutes and save any format, sound or phrase that shows up 3+ times from different creators.
-3. **Search bar:** type the niche keyword and look at suggestions and the "Others searched for" panel.
-4. **Sound pages:** open a sound and check how many videos use it and whether recent ones are still getting views. Fewer videos with a rising count means it's early.
-5. **Niche creators** who post daily. Formats they start often spread to bigger accounts.
+## 2. Adapt the trend (main path)
 
-Trend types differ in how long they stay useful: **sounds and memes** usually fade fastest, **formats and templates** last longer, **topics and seasonal moments** are predictable (plan them ahead), and **search trends** last longest. Judge each trend from its curve in the Creative Center rather than assuming a lifespan, and don't give the creator lifespans as facts.
+**Fit test**, a quick verdict with reasons:
+- **Niche fit** (essential): can it carry the creator's usual topic or point of view?
+- **Timing:** is its curve still rising? Formats can work later than sounds.
+- **Effort:** can it be filmed today with what they have?
+- **Brand safety:** skip mockery, dangerous challenges and sensitive news.
 
-## 2. Fit test
+If it fails niche fit, say "skip it" and why. That's a valid answer.
 
-For each candidate trend, score it quickly and say why:
-- **Niche fit:** can it carry the creator's usual topic or point of view? (essential)
-- **Timing:** rising, peak or fading? Fading sound trends aren't worth it; formats can still work late.
-- **Effort:** can it be filmed today with what the creator has?
-- **Brand safety:** does it touch something risky (mockery, dangerous challenges, sensitive news)? Skip it if so.
-- **Sound rights:** see step 4.
+**3 adaptations**, each different:
+- **Swap the subject:** same format, the creator's topic.
+- **Expert twist:** the format makes a useful point (myth vs fact, a mistake, before/after).
+- **Audience POV:** a situation the audience lives.
 
-Only recommend the trends that pass niche fit. It's fine to say "skip all of these" and explain why.
+For each: on-screen text for the first second, 3–5 beats, a caption angle, and the sound (named only if the creator gave it or you verified it).
 
-## 3. Adapt
+Tell them to film while the trend is still rising and to check its curve again before posting. Don't give lifespans as facts.
 
-For each trend that passes, write 3 niche-specific adaptations:
-- **Swap the subject:** keep the format and put the creator's topic in it.
-- **Expert twist:** use the format to make a useful point (myth vs fact, a before/after, a mistake).
-- **Audience POV:** a relatable situation the creator's audience lives through.
+## 3. Sounds and sponsored posts
 
-For each one, give the on-screen text, the shot list in 3–5 beats, the sound (named only if it's verified), and a caption angle. For the full script, use `short-video-script`. For hooks, use `video-hooks`.
+Read `references/sound-rules.md` when the video is sponsored, for a business account, or will run as an ad. In short: popular songs on personal accounts aren't licensed for brand content; use the platform's commercial library or original audio; turn on the paid-partnership setting; and check the brand contract for music clauses before any Spark Ads or whitelisting.
 
-**Speed vs fit:** a good adaptation posted while the trend is rising beats a perfect one a week late, but a fast video off the niche is worse than none. Tell the creator to film while the trend's curve is still rising, and check the curve again before posting.
+## 4. Finding trends (secondary)
 
-## 4. Sounds, rights and sponsored content
+Give this 10-minute check when they ask what's trending and you can't verify live:
+1. **TikTok Creative Center** → Trends: hashtags, songs and videos by country and industry, with a rising or peaking curve.
+2. **The feed, with intent:** 10 minutes in the niche; save formats or sounds used by 3+ different creators.
+3. **Search bar:** niche keyword, then the suggestions and "Others searched for".
+4. **Sound pages:** how many videos use it and whether recent ones still get views.
 
-- **Business accounts** and **sponsored or branded content** should use TikTok's **Commercial Music Library** (or original or licensed audio). Popular songs on personal accounts are licensed for personal, non-commercial use, not for ads or paid partnerships. Using them in brand content can get the audio muted or cause rights problems for the brand.
-- Turn on the **content disclosure / paid partnership** setting for sponsored trend videos.
-- Credit original creators when the trend is built on someone's specific video (stitch or duet), and never reupload other people's footage.
+For Reels, check the Reels audio page (the arrow marks rising audio); for Shorts, the sound's Shorts count.
 
-## 5. Output
+## Output
+
+**Short version** (one pasted trend):
 
 ```
-## Trend sources checked
-[date, links, or "not checked live: here's how to find them"]
+Verdict: [use it / skip it] · why: ...
 
-## Trends that fit
-### 1. [trend name] (type · rising/peak · source + date)
-Fit: ... · Effort: ... · Sound: [name, or CML alternative for brand content]
-Adaptations:
-a) [on-screen text] / beats: ... / caption angle: ...
-b) ...
-c) ...
+1. [angle name]
+On screen: "..."
+Beats: ... → ... → ...
+Caption angle: ...
 
-## Skip
-- [trend]: why not
+2. ...
+3. ...
+
+Sound: [their sound / original audio] · [sponsored note if relevant]
+Film first: [#] because ...
 ```
 
-End with which one to film first and the deadline for posting it.
+**Full version** (several trends): repeat the block per trend that passes, then a "Skip" list with one line each. Match the length and specificity of `references/examples.md`.
 
-## Common mistakes
+## Before you send
 
-- Don't give lifespan or timing figures for trends as facts.
-- For sponsored posts, cover music rights fully: the Commercial Music Library, Spark Ads or whitelisting needing licensed audio, and checking the brand contract for music clauses.
+- No trend or sound is named as current unless the creator gave it or you have a dated source.
+- Each adaptation has on-screen text and beats, and fits the creator's niche.
+- No trend lifespans or timing figures are stated as facts.
+- Sponsored or business content has the music-rights and disclosure notes.
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `short-video-script`: script the chosen adaptation
 - `video-hooks`: on-screen text for the first second
-- `tiktok-growth`: check whether trends actually bring followers
-- `content-calendar`: plan seasonal and predictable trends ahead
+- `tiktok-growth`: check whether trends bring followers
+- `content-calendar`: plan seasonal moments ahead

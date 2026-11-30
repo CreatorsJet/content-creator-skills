@@ -4,8 +4,8 @@ Last verified: 2026-11. Instagram changes these. If the app shows something diff
 
 | Element | Limit / behaviour | Notes |
 |---|---|---|
-| Bio | 150 characters | Emoji, spaces and line breaks all count. |
-| Name field | ~30 characters | Searchable in Instagram search (with the handle). The bio text is not a strong search signal. |
+| Bio | 150 characters max | Emoji, spaces and line breaks all count. |
+| Name field | 30 characters max | Search weighs the name field and handle most; it also reads the bio and captions. |
 | Username (handle) | 30 characters | Letters, numbers, periods, underscores. |
 | Profile links | Up to 5 (since April 2023) | Only the first shows directly; the rest sit behind a tap. Link-in-bio tools still work. |
 | Pinned posts | Up to 3 | Posts or Reels. |

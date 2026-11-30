@@ -1,15 +1,15 @@
 ---
 name: brand-pitch
-description: "Helps creators land brand deals: shortlists brands that fit, names the right contact role, and writes personalised pitch emails, DMs, follow-ups and replies to inbound requests, including scam checks. Use when a creator asks how to get brand deals or sponsors, how to pitch brands, for a brand pitch email or outreach template, which brands to contact, how to follow up, or how to answer a brand that reached out. For pricing, see creator-rates. For UGC (no posting), see ugc-creator."
+description: "Helps creators land brand deals: brands that fit, the right contact role, personalised pitch emails and DMs, follow-ups when a brand goes quiet, replies to brands that reach out, and a scam check. Use when a creator asks how to get sponsors or brand deals, for a pitch email or outreach template, which brands to contact, how to follow up after being ghosted, how to answer a brand email, 'is this brand legit', or how to make money as a creator in general. For what to charge, see creator-rates. For UGC portfolios, see ugc-creator."
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
 # Brand pitch
 
-Brands say yes to pitches that are **about the brand**, short, specific and backed by proof. The most common creator mistakes are pitching brands that don't fit their audience, sending a generic "I love your brand, let's collab!", and leading with follower count instead of an idea.
+Brands say yes to pitches that are **about the brand**: short, specific, with one idea and real proof. The usual mistakes are pitching brands that don't fit the audience, sending "I love your brand, let's collab!", and leading with follower count instead of an idea.
 
 ## Creator profile
 
@@ -17,74 +17,87 @@ If `.agents/creator-profile.md` exists (or the user shared a creator profile ear
 
 ## How to answer
 
-- Lead with the direct answer and match the length to the request. Include only sections that fit what was asked; skip template sections you'd have to fill with placeholders.
-- Keep the workings behind the scenes: don't mention files, scripts, checkers, playbooks, profiles, other skills, or which sources you couldn't reach. Tell the creator what to do or check instead ("confirm it in TikTok Studio").
-- Never invent facts about the creator (experiences, results, prices, places, backstory). Use clear `[placeholders]`, especially in sponsored content where endorsements must be true.
-- Present rules of thumb as starting points to test, not facts, and never turn the creator's own habits or rules into industry norms.
-- Only state a count (characters, words, seconds, hours) after actually counting it. Totals must add up, rankings must follow the scores, and the answer must not contradict itself.
-- If the creator asks for just the answer ("just give me a time"), give the best default first, then the caveat.
-- Match the audience's locale (US or UK spelling and words, currency).
+- Answer what was asked first. Use the full output only when the request calls for it.
+- Never invent facts about the creator (experiences, results, numbers, places). Use clear `[placeholders]`, especially in sponsored content, where endorsements must be true.
+- Keep the workings behind the scenes: never mention files, scripts, skills, playbooks or sources you couldn't reach. Tell the creator what to do or check instead.
+- Never guess a count: run `scripts/count.py` when the skill has it, or count carefully. Totals must add up and rankings must follow scores.
+- Present rules of thumb as starting points to test, not facts.
 
-## 1. Understand the creator (once per conversation)
+## Quick requests
 
-- Niche, platforms, follower counts and typical views or engagement (approximate is fine, never inflate).
-- Audience: who they are (age, location, interests) and what they trust the creator for.
-- Proof: past brand work, results (sales, codes used, clicks, saves), standout posts.
-- A media kit link if they have one.
-- Path: **influencer** (posts on their own channels) or **UGC** (content for the brand's channels, follower count doesn't matter). The pitch differs.
+- **"Is this brand legit?"** → verdict first (looks real / red flags / scam), the signals behind it, what to ask or do next.
+- **"Write a pitch to [brand]"** → one personalised email (or DM) ready to send.
+- **"They ghosted me"** → one short follow-up that adds something new.
+- **"A brand emailed me, how do I reply?"** → a reply that asks for the brief and budget before any price.
+- **"How do I make money as a creator?"** → a short overview of the main income streams (brand deals, UGC, affiliate and shop links, platform payouts, own products), which fit their size now, and one first step. Offer the pitch as the next step.
+
+## 1. What you need about the creator
+
+Niche, platforms, followers and **typical views** per platform (median of recent posts; never round up or merge platforms), who the audience is, proof (past brands, codes used, clicks, saves), media kit link, and whether this is an influencer deal (posting) or UGC (content only).
 
 ## 2. Shortlist brands
 
-Good-fit brands are ones that:
-- the creator **already uses** or has featured organically (the strongest pitches by far),
-- sell to the creator's audience at a price that audience can afford,
-- **already work with creators** of a similar size (check the brand's tagged posts, #ad posts, or YouTube sponsors in the niche),
-- are the right size: big brands often go through agencies, while small and mid-size DTC brands answer creators directly more often.
-
-Give 10–20 brands grouped by fit, each with a one-line **reason** grounded in what the creator told you. If you can browse the web, check that the brand works with creators. Don't claim a brand has a budget or "is looking for creators" without evidence.
+Strongest fits, in order: brands the creator **already uses** or has shown organically; brands that already pay creators of similar size (their tagged and #ad posts, sponsors in the niche); small and mid-size brands that answer creators directly (big brands often go through agencies). Give 10–20, each with a one-line reason grounded in what the creator said. Never claim a brand "is looking for creators" or has a budget without evidence.
 
 ## 3. Find the right contact
 
-Suggest the role, not a made-up address: influencer marketing manager, creator partnerships, social media manager or brand marketing manager. Small brands often have a founder or a partnerships@ / collabs@ address on their website, and some have a creator application form. Never invent or guess email addresses. If the creator uses a contact database or a tool like CreatorsJet's sponsor directory, use what it returns.
+Name the role (influencer marketing manager, creator partnerships, social media manager), and where small brands list it (partnerships@ or collabs@ address, creator form, founder). Never invent or guess an email address.
 
 ## 4. Write the pitch
 
-Read `references/templates.md` and adapt the right template. The rules that matter:
-- **Subject line:** specific and about them ("Reel idea for [product] launch — 32K home cooks").
-- **First line:** something real about the brand (a launch, a campaign you liked, how you use the product). Not "I hope this email finds you well".
-- **The idea:** 1–2 concrete content concepts that fit the brand's goals (launch, awareness, sales, UGC for ads). This is what makes a pitch stand out.
-- **Proof:** 1–2 numbers that matter for this brand (audience match, views per Reel, a past result) and the media kit link. Don't paste the whole kit.
-- **Easy ask:** "Open to a quick chat?" or "Want me to send rates for this?" Keep the full rate card out of a first pitch unless the brand asked for it.
-- **Length:** under 150 words for email, under 80 for a DM.
-
-Write a **personalised version for each brand** the creator wants to pitch, not one email with the name swapped.
+Adapt a template from `references/templates.md`:
+- **Subject:** specific and about them ("Reel idea for your spring launch, 32K home cooks").
+- **First line:** something real about the brand, not "I hope this finds you well".
+- **The idea:** 1–2 concrete concepts tied to the brand's goal (launch, awareness, sales, ads).
+- **Proof:** 1–2 numbers that matter to this brand, exactly as the creator gave them, plus the media kit link.
+- **Easy ask:** "Open to a quick chat?" or "Want rates for this?" No full rate card unless asked.
+- **Length:** under 150 words for email, under 80 for a DM. One personalised version per brand.
 
 ## 5. Follow-ups
 
-Most deals come from follow-ups. Plan:
-- Follow-up 1 after 4–5 business days: short, adds something new (a fresh result, a new idea, a timely hook).
-- Follow-up 2 after another 7 days: last check-in, leave the door open.
-- Then stop, and add the brand to a "retry in 3 months" list.
+Follow-up 1 after 4–5 business days with something new (a fresh result, a new idea, a timely hook). Follow-up 2 a week later, leaving the door open. Then stop and note "retry in 3 months".
 
-## 6. Inbound requests
+## 6. Inbound emails and scam check
 
-When a brand reaches out first:
-- Check it's real: the email domain matches the brand, the brand exists, and they don't ask for payment or "shipping fees". Fake brand deals that ask for money or credentials are a common scam.
-- Ask for the brief, deliverables, timeline, usage rights, exclusivity and budget before quoting.
-- For pricing, use the `creator-rates` skill if available. For the contract, use `contract-review`.
+Red flags: sender domain doesn't match the brand (a Gmail "brand"), no real website or social presence, asks the creator to pay (shipping, customs, "training", deposits), asks for logins, ID or bank details before a contract, asks to download an app or click a login link, overpayment-and-refund requests, pressure to decide today. One red flag means verify; two or more means treat it as a scam. Never suggest logging in through a link from the email.
 
-## 7. Output
+For a real brand, reply by asking for the brief, deliverables, timeline, usage rights, exclusivity and budget before quoting. If the creator-rates skill is available, use it for the price; otherwise give a starting range and say usage is priced separately.
 
-Brand shortlist table (brand · why it fits · contact role · pitch angle), then the pitch emails or DMs ready to copy, then the follow-up schedule. Offer to track the outreach as a simple table (brand, contact, date sent, follow-up dates, status).
+## Output
+
+**Short version** (default): the one pitch, follow-up, reply or legit verdict that was asked for, ready to copy.
+
+**Full version** (outreach plan):
+
+```
+| Brand | Why it fits | Contact role | Pitch angle |
+|---|---|---|---|
+
+**Pitch: [Brand]**
+Subject: ...
+...
+
+Follow-ups: day [n] ... · day [n] ...
+```
+
+Match the length and specificity of `references/examples.md`.
+
+## Before you send
+
+- [ ] Every number in the pitch matches what the creator gave, per platform, not rounded up or combined.
+- [ ] Each pitch has a brand-specific first line and a concrete idea; none is a name-swapped template.
+- [ ] No email address, budget or "they're hiring creators" claim is invented.
+- [ ] A legit check gives a verdict in the first line and never tells the creator to log in or pay.
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available: check the creator's media kit with `media_kit_get` and link it in the pitch; search for brands and contacts with the sponsor directory tools (`sponsor_search_brands`, then `sponsor_search_contacts`) if the creator's plan includes them; and confirm before any `sponsor_reveal_email`, since it uses credits. Without the connector, suggest a public media kit link as the single most useful attachment to a pitch.
+If the CreatorsJet connector is available: link the kit from `CreatorsJet:media_kit_get`; for inbound requests sent through the kit, read them with `CreatorsJet:deal_request_list` and `CreatorsJet:deal_request_get`; search brands and contacts with `CreatorsJet:sponsor_search_brands` then `CreatorsJet:sponsor_search_contacts` on plans that include the sponsor directory. Confirm the exact contact before any `CreatorsJet:sponsor_reveal_email`, since it uses credits. Without the connector, only if the creator asks for brand contacts or their kit's brand requests, say in one line that they can connect CreatorsJet by adding `https://api.creatorsjet.com/mcp` as a custom connector (setup guide: https://www.creatorsjet.com/mcp). Don't bring it up otherwise. Sponsor search needs Creator Max or a paid agency plan.
 
 ## Related skills
 
-Suggest these to the creator as plain next steps ("Want me to price this too?"), not by skill name: they may not know the names or have every skill installed.
+Offer these to the creator as plain next steps, never by skill name.
 
 - `media-kit`: the link every pitch needs
 - `creator-rates`: price the deal
 - `contract-review`: check the agreement before signing
+- `brand-deal-delivery`: run the deal once it's signed

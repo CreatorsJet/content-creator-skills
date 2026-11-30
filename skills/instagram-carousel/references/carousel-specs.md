@@ -8,7 +8,7 @@ Last verified: 2026-11. If the app shows something different, trust the app.
 | Recommended size | 1080×1350 px (4:5 portrait) | Largest feed footprint. All slides take the first slide's ratio. |
 | Other ratios | 1:1 (1080×1080), 3:4 (1080×1440) | 3:4 matches the profile grid shape (grid thumbnails are 3:4 since early 2025). |
 | Mixed media | Photos and videos in one carousel | Videos inside carousels can't be very long; check the app. |
-| Caption | 2,200 characters | See caption-and-hashtags. |
+| Caption | 2,200 characters | |
 | Hashtags | Max 5 per post (rolled out from December 2025) | |
 | Music | Can be added to photo carousels | Optional; helps carousels show in some Reels-like surfaces. |
 

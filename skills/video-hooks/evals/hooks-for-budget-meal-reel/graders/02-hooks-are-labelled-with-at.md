@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Hooks are labelled with at least 5 different hook types.
+The hooks shown are labelled with at least 3 different hook types.

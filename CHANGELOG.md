@@ -1,7 +1,18 @@
 # Changelog
 
-## 1.0.0 — unreleased
+## 2.0.0 — unreleased
+
+- Repo renamed to **content-creator-skills**; marketplace name `content-creator-skills`.
+- 3 new skills: **comment-and-dm-replies** and **text-posts** (Creator Toolkit), **brand-deal-delivery** (Brand Deals). 27 skills in total.
+- Every skill now has a worked example (`references/examples.md`), a short answer for quick requests, and a "Before you send" checklist.
+- Shorter, sharper descriptions so each everyday request ("what should I post", "views down", "is this brand legit", "fix my bio") has one clear skill.
+- Date-sensitive platform facts moved into dated reference files; general advice trimmed.
+- `count.py` bundled in skills that state character, word or time counts.
+- tiktok-growth and tiktok-trends reworked; release pack zips renamed `pack-*.zip`.
+- README rewritten for creators: Claude.ai install first, example prompts, FAQ, updating.
+
+## 1.0.0 — 2026-11-30
 
 First release: 24 skills in 5 packs (Creator Toolkit, YouTube, Instagram, TikTok, Brand Deals), each with test cases; validator and build scripts.
 
-Tested on 72 cases (Sonnet answers, Opus grading): with skills 339/352 checks (96%) vs 285/352 (81%) without. Fixes from testing: shared "How to answer" rules (lead with the answer, no internal workings, no invented creator facts, verified counts), per-skill "Common mistakes", corrected Instagram search claim, TikTok Shop market list.
+Tested on 72 cases (Sonnet answers, Opus grading): with skills 339/352 checks (96%) vs 285/352 (81%) without. Fixes from testing: shared "How to answer" rules, per-skill checks, corrected Instagram search claim, TikTok Shop market list.
