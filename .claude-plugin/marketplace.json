@@ -8,14 +8,15 @@
   },
   "metadata": {
     "description": "Agent skills for content creators: YouTube, Instagram, TikTok, captions, content planning, repurposing and brand deals.",
-    "version": "2.0.0"
+    "version": "2.0.0",
+    "pluginRoot": "./plugins"
   },
   "plugins": [
     {
       "name": "creator-toolkit",
       "displayName": "Creator Toolkit",
       "description": "The everyday base pack for every platform: creator profile, hooks, short video scripts (Reels, TikTok, Shorts), captions and hashtags, comment and DM replies, LinkedIn/X/newsletter posts, content calendar, repurposing and analytics review.",
-      "version": "2.0.0",
+      "source": "./plugins/creator-toolkit",
       "category": "content-creation",
       "tags": [
         "content-creator",
@@ -30,32 +31,13 @@
         "dm-replies",
         "linkedin",
         "newsletter"
-      ],
-      "author": {
-        "name": "CreatorsJet",
-        "url": "https://www.creatorsjet.com"
-      },
-      "homepage": "https://github.com/CreatorsJet/content-creator-skills",
-      "license": "MIT",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/creator-profile",
-        "./skills/video-hooks",
-        "./skills/short-video-script",
-        "./skills/caption-and-hashtags",
-        "./skills/content-calendar",
-        "./skills/video-repurposing",
-        "./skills/analytics-review",
-        "./skills/comment-and-dm-replies",
-        "./skills/text-posts"
       ]
     },
     {
       "name": "youtube-creator",
       "displayName": "YouTube Creator Skills",
       "description": "YouTube skills: channel launch, video ideas, long-form scripts, titles and thumbnails, and YouTube SEO (descriptions, chapters, tags).",
-      "version": "2.0.0",
+      "source": "./plugins/youtube-creator",
       "category": "content-creation",
       "tags": [
         "youtube",
@@ -64,28 +46,13 @@
         "thumbnail",
         "youtube-seo",
         "youtube-channel"
-      ],
-      "author": {
-        "name": "CreatorsJet",
-        "url": "https://www.creatorsjet.com"
-      },
-      "homepage": "https://github.com/CreatorsJet/content-creator-skills",
-      "license": "MIT",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/youtube-channel-launch",
-        "./skills/youtube-video-ideas",
-        "./skills/youtube-script",
-        "./skills/youtube-title-thumbnail",
-        "./skills/youtube-seo"
       ]
     },
     {
       "name": "instagram-creator",
       "displayName": "Instagram Creator Skills",
       "description": "Instagram skills: bio and profile, carousels, Stories, and growth (algorithm, best time to post, Insights review).",
-      "version": "2.0.0",
+      "source": "./plugins/instagram-creator",
       "category": "content-creation",
       "tags": [
         "instagram",
@@ -94,27 +61,13 @@
         "instagram-stories",
         "instagram-growth",
         "reels"
-      ],
-      "author": {
-        "name": "CreatorsJet",
-        "url": "https://www.creatorsjet.com"
-      },
-      "homepage": "https://github.com/CreatorsJet/content-creator-skills",
-      "license": "MIT",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/instagram-bio",
-        "./skills/instagram-carousel",
-        "./skills/instagram-stories",
-        "./skills/instagram-growth"
       ]
     },
     {
       "name": "tiktok-creator",
       "displayName": "TikTok Creator Skills",
       "description": "TikTok skills: growth (profile, algorithm, best time to post, TikTok SEO, monetization), trend adaptation, and TikTok Shop affiliate videos.",
-      "version": "2.0.0",
+      "source": "./plugins/tiktok-creator",
       "category": "content-creation",
       "tags": [
         "tiktok",
@@ -122,26 +75,13 @@
         "tiktok-trends",
         "tiktok-shop",
         "tiktok-seo"
-      ],
-      "author": {
-        "name": "CreatorsJet",
-        "url": "https://www.creatorsjet.com"
-      },
-      "homepage": "https://github.com/CreatorsJet/content-creator-skills",
-      "license": "MIT",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/tiktok-growth",
-        "./skills/tiktok-trends",
-        "./skills/tiktok-shop-affiliate"
       ]
     },
     {
       "name": "brand-deals",
       "displayName": "Brand Deal Skills",
       "description": "Brand deal skills from first pitch to paid invoice: media kit, pitching, rates and quotes, contract review, deal delivery (approvals, recap reports, invoices, late payments) and starting as a UGC creator.",
-      "version": "2.0.0",
+      "source": "./plugins/brand-deals",
       "category": "content-creation",
       "tags": [
         "brand-deals",
@@ -152,22 +92,6 @@
         "contracts",
         "invoices",
         "campaign-report"
-      ],
-      "author": {
-        "name": "CreatorsJet",
-        "url": "https://www.creatorsjet.com"
-      },
-      "homepage": "https://github.com/CreatorsJet/content-creator-skills",
-      "license": "MIT",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/media-kit",
-        "./skills/brand-pitch",
-        "./skills/creator-rates",
-        "./skills/contract-review",
-        "./skills/brand-deal-delivery",
-        "./skills/ugc-creator"
       ]
     }
   ]

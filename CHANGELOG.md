@@ -3,6 +3,7 @@
 ## 2.0.0 — unreleased
 
 - Repo renamed to **content-creator-skills**; marketplace name `content-creator-skills`.
+- Each pack is now a complete plugin folder (`plugins/<pack>/`) with its own README, icon and directory listing fields, ready for the Claude plugin directory. `skills.sh.json` keeps `npx skills` working.
 - 3 new skills: **comment-and-dm-replies** and **text-posts** (Creator Toolkit), **brand-deal-delivery** (Brand Deals). 27 skills in total.
 - Every skill now has a worked example (`references/examples.md`), a short answer for quick requests, and a "Before you send" checklist.
 - Shorter, sharper descriptions so each everyday request ("what should I post", "views down", "is this brand legit", "fix my bio") has one clear skill.

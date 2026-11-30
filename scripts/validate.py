@@ -11,7 +11,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "skills"
 ALLOWED_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 RESERVED_PLUGIN_PREFIXES = ("claude-", "anthropic-", "anthropics-", "cc-plugin-")
@@ -59,7 +58,7 @@ def parse_frontmatter(text):
 
 def check_skill(skill_dir, all_names):
     name = skill_dir.name
-    where = f"skills/{name}"
+    where = f"plugins/{skill_dir.parent.parent.name}/skills/{name}"
     md = skill_dir / "SKILL.md"
     if not md.exists():
         err(where, "missing SKILL.md")
@@ -163,7 +162,7 @@ def check_skill(skill_dir, all_names):
 
 
 def check_evals(skill_dir):
-    where = f"skills/{skill_dir.name}/evals"
+    where = f"plugins/{skill_dir.parent.parent.name}/skills/{skill_dir.name}/evals"
     evals = skill_dir / "evals"
     cases = [c for c in evals.iterdir() if c.is_dir() and c.name not in ("results", "files")] if evals.exists() else []
     if len(cases) < 3:
@@ -193,11 +192,65 @@ def check_evals(skill_dir):
                 err(cw, f"grader {g.name} needs the settings block (type/focus/weight)")
 
 
-def check_marketplace(all_names):
-    where = ".claude-plugin/marketplace.json"
-    path = ROOT / where
+DIRECTORY_URL_FIELDS = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
+JUNK = {".DS_Store", "Thumbs.db", "desktop.ini", "__MACOSX"}
+ALLOWED_BINARY = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".woff", ".woff2", ".ttf", ".otf"}
+
+
+def check_plugin(pdir):
+    """Checks the Claude plugin directory runs on each plugin folder (pre-submission checklist)."""
+    where = f"plugins/{pdir.name}"
+    mf = pdir / ".claude-plugin" / "plugin.json"
     try:
-        mp = json.loads(path.read_text(encoding="utf-8"))
+        m = json.loads(mf.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        err(where, f".claude-plugin/plugin.json missing or invalid: {e}")
+        return
+    n = m.get("name", "")
+    if n != pdir.name:
+        err(where, f"plugin.json name {n!r} must match the folder")
+    if not NAME_RE.match(n) or len(n) > 64 or n in RESERVED_NAMES or n.startswith(RESERVED_PLUGIN_PREFIXES):
+        err(where, f"plugin name {n!r} is invalid or reserved")
+    for key in ("displayName", "version", "description", "author", "license", "icon", *DIRECTORY_URL_FIELDS):
+        if not m.get(key):
+            err(where, f"plugin.json is missing {key}")
+    for key in DIRECTORY_URL_FIELDS + ("homepage",):
+        if m.get(key) and not str(m[key]).startswith("https://"):
+            err(where, f"{key} must be an https:// URL")
+    if m.get("icon") and not (pdir / m["icon"]).exists():
+        err(where, f"icon {m['icon']} not found")
+    readme = pdir / "README.md"
+    if not readme.exists() or len(readme.read_text(encoding="utf-8").split()) < 40:
+        err(where, "README.md missing or under 40 words")
+    if not (pdir / "LICENSE").exists():
+        err(where, "LICENSE missing")
+    files = [f for f in pdir.rglob("*") if f.is_file()]
+    if len(files) > 512:
+        err(where, f"{len(files)} files; the directory holds plugins over 512 files")
+    for f in pdir.rglob("*"):
+        rel = f.relative_to(pdir)
+        if f.name in JUNK:
+            err(where, f"remove {rel}")
+        if f.is_symlink():
+            err(where, f"symlink not allowed: {rel}")
+        if f.is_file():
+            size = f.stat().st_size
+            if f.suffix.lower() in ALLOWED_BINARY:
+                if size > 5 * 1024 * 1024:
+                    err(where, f"{rel} is over 5 MiB")
+            else:
+                try:
+                    f.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    err(where, f"{rel} is a binary type the directory holds")
+                if size > 256 * 1024:
+                    err(where, f"{rel} is over 256 KiB")
+
+
+def check_marketplace(all_skills):
+    where = ".claude-plugin/marketplace.json"
+    try:
+        mp = json.loads((ROOT / where).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         err(where, f"cannot read: {e}")
         return
@@ -206,37 +259,48 @@ def check_marketplace(all_names):
             err(where, f"missing {key}")
     if mp.get("name") in RESERVED_NAMES:
         err(where, "marketplace name is reserved")
-    owners = {}
+    listed = set()
     for p in mp.get("plugins", []):
         pn = p.get("name", "?")
-        if pn in RESERVED_NAMES or pn.startswith(RESERVED_PLUGIN_PREFIXES):
-            err(where, f"plugin name {pn!r} is reserved")
-        if not NAME_RE.match(pn):
-            err(where, f"plugin name {pn!r} must be kebab-case")
+        src = p.get("source", "")
+        if src != f"./plugins/{pn}":
+            err(where, f"plugin {pn} source should be ./plugins/{pn}")
+        if not (ROOT / "plugins" / pn / ".claude-plugin" / "plugin.json").exists():
+            err(where, f"plugin {pn} has no plugin folder")
+        if "skills" in p or "strict" in p:
+            err(where, f"plugin {pn}: skills come from the plugin folder; drop 'skills'/'strict' from the entry")
         if not p.get("description"):
             err(where, f"plugin {pn} has no description")
-        for s in p.get("skills", []):
-            sname = Path(s).name
-            if not (ROOT / s / "SKILL.md").exists():
-                err(where, f"plugin {pn} lists missing skill {s}")
-            owners.setdefault(sname, []).append(pn)
-    for sname in all_names:
-        if sname not in owners:
-            err(where, f"skill {sname} is not in any plugin")
-    for sname, ps in owners.items():
-        if len(ps) > 1:
-            err(where, f"skill {sname} is in several plugins: {ps}")
+        listed.add(pn)
+    for pdir in sorted((ROOT / "plugins").iterdir()):
+        if pdir.is_dir() and pdir.name not in listed:
+            err(where, f"plugin folder {pdir.name} is not listed")
+    seen = {}
+    for sdir in all_skills:
+        seen.setdefault(sdir.name, []).append(sdir.parent.parent.name)
+    for sname, packs in seen.items():
+        if len(packs) > 1:
+            err(where, f"skill {sname} is in several plugins: {packs}")
+    try:
+        paths = json.loads((ROOT / "skills.sh.json").read_text(encoding="utf-8")).get("paths", [])
+    except (OSError, json.JSONDecodeError):
+        paths = []
+    for pn in listed:
+        if f"./plugins/{pn}/skills" not in paths:
+            err("skills.sh.json", f"add ./plugins/{pn}/skills so npx skills finds this pack")
 
 
 def main():
     check_eval_cases = "--no-evals" not in sys.argv
-    skill_dirs = sorted(d for d in SKILLS.iterdir() if d.is_dir())
+    skill_dirs = sorted(d for d in (ROOT / "plugins").glob("*/skills/*") if d.is_dir())
     names = {d.name for d in skill_dirs}
     for d in skill_dirs:
         check_skill(d, names)
         if check_eval_cases:
             check_evals(d)
-    check_marketplace(names)
+    for pdir in sorted(d for d in (ROOT / "plugins").iterdir() if d.is_dir()):
+        check_plugin(pdir)
+    check_marketplace(skill_dirs)
     for w in warnings:
         print(f"WARN  {w}")
     for e in errors:

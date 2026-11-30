@@ -116,7 +116,7 @@ npx skills add CreatorsJet/content-creator-skills -g
 
 <br>
 
-Copy any folder from [`skills/`](skills) into your agent's skills folder: `~/.claude/skills/` for Claude Code, `~/.agents/skills/` for most other agents.
+Copy any skill folder from [`plugins/<pack>/skills/`](plugins) into your agent's skills folder: `~/.claude/skills/` for Claude Code, `~/.agents/skills/` for most other agents.
 
 </details>
 
@@ -137,53 +137,53 @@ Copy any folder from [`skills/`](skills) into your agent's skills folder: `~/.cl
 
 | Skill | What it does | Try |
 |---|---|---|
-| [creator-profile](skills/creator-profile) | Remembers your niche, audience, numbers and voice for every other skill | "Set up my creator profile" |
-| [video-hooks](skills/video-hooks) | Writes and scores hooks for the first 3 seconds (words, on-screen text, first frame) | "My Reel's first 3 seconds are boring, fix them" |
-| [short-video-script](skills/short-video-script) | TikTok, Reels and Shorts scripts, beat by beat, with a shot list | "TikTok script for my morning routine" |
-| [caption-and-hashtags](skills/caption-and-hashtags) | Captions for each platform, 3–5 hashtags, #ad disclosure, alt text | "Caption for this beach pic" |
-| [comment-and-dm-replies](skills/comment-and-dm-replies) | Replies to comments and DMs in your voice, handles trolls, comment-to-DM flows | "How do I reply to this hate comment?" |
-| [text-posts](skills/text-posts) | LinkedIn posts, X and Threads posts, newsletters and subject lines | "Turn this idea into a LinkedIn post" |
-| [content-calendar](skills/content-calendar) | What to post today, this week or this month, sized to the time you have | "What should I post this week?" |
-| [video-repurposing](skills/video-repurposing) | Long video, podcast or blog → ranked clips with real timestamps, carousel, thread | "Cut my 1-hour livestream into clips" |
-| [analytics-review](skills/analytics-review) | Reads your stats and tells you what to do more of | "Why are my views down?" (attach a screenshot) |
+| [creator-profile](plugins/creator-toolkit/skills/creator-profile) | Remembers your niche, audience, numbers and voice for every other skill | "Set up my creator profile" |
+| [video-hooks](plugins/creator-toolkit/skills/video-hooks) | Writes and scores hooks for the first 3 seconds (words, on-screen text, first frame) | "My Reel's first 3 seconds are boring, fix them" |
+| [short-video-script](plugins/creator-toolkit/skills/short-video-script) | TikTok, Reels and Shorts scripts, beat by beat, with a shot list | "TikTok script for my morning routine" |
+| [caption-and-hashtags](plugins/creator-toolkit/skills/caption-and-hashtags) | Captions for each platform, 3–5 hashtags, #ad disclosure, alt text | "Caption for this beach pic" |
+| [comment-and-dm-replies](plugins/creator-toolkit/skills/comment-and-dm-replies) | Replies to comments and DMs in your voice, handles trolls, comment-to-DM flows | "How do I reply to this hate comment?" |
+| [text-posts](plugins/creator-toolkit/skills/text-posts) | LinkedIn posts, X and Threads posts, newsletters and subject lines | "Turn this idea into a LinkedIn post" |
+| [content-calendar](plugins/creator-toolkit/skills/content-calendar) | What to post today, this week or this month, sized to the time you have | "What should I post this week?" |
+| [video-repurposing](plugins/creator-toolkit/skills/video-repurposing) | Long video, podcast or blog → ranked clips with real timestamps, carousel, thread | "Cut my 1-hour livestream into clips" |
+| [analytics-review](plugins/creator-toolkit/skills/analytics-review) | Reads your stats and tells you what to do more of | "Why are my views down?" (attach a screenshot) |
 
 ### ▶️ YouTube Creator Skills: `youtube-creator`
 
 | Skill | What it does | Try |
 |---|---|---|
-| [youtube-channel-launch](skills/youtube-channel-launch) | Niche, channel name, first 10 videos, path to monetization | "I want to start a faceless YouTube channel" |
-| [youtube-video-ideas](skills/youtube-video-ideas) | A ranked list of video ideas with real demand behind them | "I ran out of video ideas" |
-| [youtube-script](skills/youtube-script) | Long-form scripts that hold viewers, with B-roll notes and chapters | "Script a 10-minute video on budgeting" |
-| [youtube-title-thumbnail](skills/youtube-title-thumbnail) | Title + thumbnail ideas, critiques and A/B tests | "Title ideas for 30 days of cold plunges" |
-| [youtube-seo](skills/youtube-seo) | Description, chapters and tags, checked against YouTube's limits | "Description and tags for my video" |
+| [youtube-channel-launch](plugins/youtube-creator/skills/youtube-channel-launch) | Niche, channel name, first 10 videos, path to monetization | "I want to start a faceless YouTube channel" |
+| [youtube-video-ideas](plugins/youtube-creator/skills/youtube-video-ideas) | A ranked list of video ideas with real demand behind them | "I ran out of video ideas" |
+| [youtube-script](plugins/youtube-creator/skills/youtube-script) | Long-form scripts that hold viewers, with B-roll notes and chapters | "Script a 10-minute video on budgeting" |
+| [youtube-title-thumbnail](plugins/youtube-creator/skills/youtube-title-thumbnail) | Title + thumbnail ideas, critiques and A/B tests | "Title ideas for 30 days of cold plunges" |
+| [youtube-seo](plugins/youtube-creator/skills/youtube-seo) | Description, chapters and tags, checked against YouTube's limits | "Description and tags for my video" |
 
 ### 📸 Instagram Creator Skills: `instagram-creator`
 
 | Skill | What it does | Try |
 |---|---|---|
-| [instagram-bio](skills/instagram-bio) | Bio, searchable name, link in bio and Highlights | "Fix my bio" |
-| [instagram-carousel](skills/instagram-carousel) | Slide-by-slide carousels people save and share | "Carousel on 5 mistakes new runners make" |
-| [instagram-stories](skills/instagram-stories) | Story sequences that get replies, clicks and sales | "Story ideas for my product launch" |
-| [instagram-growth](skills/instagram-growth) | How Instagram ranks posts, your best times to post, a 30-day plan | "How do I get more followers on Instagram?" |
+| [instagram-bio](plugins/instagram-creator/skills/instagram-bio) | Bio, searchable name, link in bio and Highlights | "Fix my bio" |
+| [instagram-carousel](plugins/instagram-creator/skills/instagram-carousel) | Slide-by-slide carousels people save and share | "Carousel on 5 mistakes new runners make" |
+| [instagram-stories](plugins/instagram-creator/skills/instagram-stories) | Story sequences that get replies, clicks and sales | "Story ideas for my product launch" |
+| [instagram-growth](plugins/instagram-creator/skills/instagram-growth) | How Instagram ranks posts, your best times to post, a 30-day plan | "How do I get more followers on Instagram?" |
 
 ### 🎵 TikTok Creator Skills: `tiktok-creator`
 
 | Skill | What it does | Try |
 |---|---|---|
-| [tiktok-growth](skills/tiktok-growth) | Profile, For You feed, TikTok search, posting times, monetization | "Best time to post on TikTok?" |
-| [tiktok-trends](skills/tiktok-trends) | Adapts trends and sounds to your niche (also for Reels and Shorts) | "What's trending, and how do I use it?" |
-| [tiktok-shop-affiliate](skills/tiktok-shop-affiliate) | Picks products and writes TikTok Shop videos that sell | "Which products should I promote on TikTok Shop?" |
+| [tiktok-growth](plugins/tiktok-creator/skills/tiktok-growth) | Profile, For You feed, TikTok search, posting times, monetization | "Best time to post on TikTok?" |
+| [tiktok-trends](plugins/tiktok-creator/skills/tiktok-trends) | Adapts trends and sounds to your niche (also for Reels and Shorts) | "What's trending, and how do I use it?" |
+| [tiktok-shop-affiliate](plugins/tiktok-creator/skills/tiktok-shop-affiliate) | Picks products and writes TikTok Shop videos that sell | "Which products should I promote on TikTok Shop?" |
 
 ### 🤝 Brand Deal Skills: `brand-deals`
 
 | Skill | What it does | Try |
 |---|---|---|
-| [media-kit](skills/media-kit) | A media kit brands actually reply to | "Build me a media kit" |
-| [brand-pitch](skills/brand-pitch) | Finds brands that fit, writes pitches and follow-ups, spots fake brands | "Is this brand legit?" (paste the email) |
-| [creator-rates](skills/creator-rates) | Rates and quotes from 263 real rate cards, with usage and exclusivity priced separately | "How much should I charge for a Reel?" |
-| [contract-review](skills/contract-review) | Flags risky clauses (incl. AI and likeness rights) and drafts your reply | "Can you check this contract?" (attach it) |
-| [brand-deal-delivery](skills/brand-deal-delivery) | From signed to paid: deliverables, approvals, recap report, invoice, late payment | "The brand hasn't paid in 60 days" |
-| [ugc-creator](skills/ugc-creator) | Start UGC with zero followers: niche, portfolio, finding brands | "How do I become a UGC creator?" |
+| [media-kit](plugins/brand-deals/skills/media-kit) | A media kit brands actually reply to | "Build me a media kit" |
+| [brand-pitch](plugins/brand-deals/skills/brand-pitch) | Finds brands that fit, writes pitches and follow-ups, spots fake brands | "Is this brand legit?" (paste the email) |
+| [creator-rates](plugins/brand-deals/skills/creator-rates) | Rates and quotes from 263 real rate cards, with usage and exclusivity priced separately | "How much should I charge for a Reel?" |
+| [contract-review](plugins/brand-deals/skills/contract-review) | Flags risky clauses (incl. AI and likeness rights) and drafts your reply | "Can you check this contract?" (attach it) |
+| [brand-deal-delivery](plugins/brand-deals/skills/brand-deal-delivery) | From signed to paid: deliverables, approvals, recap report, invoice, late payment | "The brand hasn't paid in 60 days" |
+| [ugc-creator](plugins/brand-deals/skills/ugc-creator) | Start UGC with zero followers: niche, portfolio, finding brands | "How do I become a UGC creator?" |
 
 ## Works even better with CreatorsJet (optional)
 

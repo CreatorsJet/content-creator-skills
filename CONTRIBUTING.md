@@ -4,16 +4,25 @@ These rules keep every skill compatible with every agent that reads the [Agent S
 
 ## Layout
 
+The repo is a Claude plugin marketplace. Each pack is a complete plugin folder, the layout Anthropic's own plugin repos use and the one the Claude plugin directory reviews:
+
 ```
-skills/<skill-name>/
-  SKILL.md            # required
-  references/*.md     # optional, loaded only when SKILL.md points to them
-  scripts/*.py        # optional, Python 3 standard library only
-  assets/             # optional, templates used in outputs
-  evals/<case-name>/  # test cases (excluded from the zips the build makes)
+.claude-plugin/marketplace.json     # lists the packs (source: ./plugins/<pack>)
+skills.sh.json                      # tells `npx skills` where the skills are
+plugins/<pack>/
+  .claude-plugin/plugin.json        # name, displayName, version, description, author, license,
+                                    # icon, documentationUrl, supportUrl, privacyPolicyUrl, termsOfServiceUrl
+  README.md                         # 40+ words; the directory listing reads it
+  LICENSE
+  assets/icon.png
+  skills/<skill-name>/
+    SKILL.md                        # required
+    references/*.md                 # optional, loaded only when SKILL.md points to them
+    scripts/*.py                    # optional, Python 3 standard library only
+    evals/<case-name>/              # test cases (left out of the release zips)
 ```
 
-- One flat `skills/` folder. Packs (plugins) are defined only in `.claude-plugin/marketplace.json`, and **each skill belongs to exactly one pack**.
+- **Each skill belongs to exactly one pack.** A new pack needs a plugin folder, a marketplace entry and a `skills.sh.json` path; the validator checks all three.
 - References sit one level below SKILL.md. Reference files don't point to further files.
 
 ## Frontmatter
@@ -115,8 +124,10 @@ Cases should be realistic and varied: one typical request, one with little infor
 ## Releasing
 
 1. `python3 scripts/validate.py` must pass.
-2. Update `CHANGELOG.md` and the `version` fields in `.claude-plugin/marketplace.json`.
-3. `python3 scripts/build.py` makes `dist/` (Claude.ai upload zips and per-pack plugin folders for directory submissions).
+2. Update `CHANGELOG.md` and bump `version` in each changed `plugins/<pack>/.claude-plugin/plugin.json` (installed copies only update when the version changes).
+3. `claude plugin validate --strict plugins/<pack>` for each pack.
+4. `python3 scripts/build.py` makes the release zips in `dist/` (never commit `dist/`).
+5. Plugin directory listings follow `main`: after a push, open claude.ai/directory/manage → the pack → Check for new commits.
 
 ## Lessons from test runs
 
