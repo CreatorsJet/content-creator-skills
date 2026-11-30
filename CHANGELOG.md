@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 — unreleased
+## 2.0.0 — 2026-11-30
 
 - Repo renamed to **content-creator-skills**; marketplace name `content-creator-skills`.
 - Each pack is now a complete plugin folder (`plugins/<pack>/`) with its own README, icon and directory listing fields, ready for the Claude plugin directory. `skills.sh.json` keeps `npx skills` working.
