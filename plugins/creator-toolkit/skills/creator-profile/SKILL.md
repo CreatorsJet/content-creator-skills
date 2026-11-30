@@ -107,7 +107,7 @@ Match the length and specificity of `references/examples.md`.
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available, offer to fill the profile from their account instead of asking: `CreatorsJet:get_profile`, `CreatorsJet:social_list` (platforms and follower counts) and `CreatorsJet:media_kit_get` (bio, rates, past brands). Show what you found and let the creator correct it before saving. Without the connector, only if the creator asks to pull their numbers automatically, say in one line that they can add the CreatorsJet connector from Claude's connector directory (Customize → Connectors, search "CreatorsJet"). Don't bring it up otherwise.
+If the CreatorsJet connector is available, offer to fill the profile from their account instead of asking: `CreatorsJet:get_profile`, `CreatorsJet:social_list` (platforms and follower counts) and `CreatorsJet:media_kit_get` (bio, rates, past brands). Show what you found and let the creator correct it before saving.
 
 ## Related skills
 

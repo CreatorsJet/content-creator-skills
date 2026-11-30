@@ -86,7 +86,7 @@ Actions are concrete ("turn the 3 best tutorials into a Tuesday series"), not ge
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available, add how brands and fans interact with the creator's media kit and link-in-bio: `CreatorsJet:analytics_get_views` (views over time), `CreatorsJet:analytics_get_breakdown` (traffic sources) and `CreatorsJet:link_in_bio_get_link_performance` (clicks per link). These measure the kit and link pages, not social posts, so report them separately. Without the connector, only if the creator asks for media kit or link-in-bio stats, say in one line that they can add the CreatorsJet connector from Claude's connector directory (Customize → Connectors, search "CreatorsJet"). Don't bring it up otherwise.
+If the CreatorsJet connector is available, add how brands and fans interact with the creator's media kit and link-in-bio: `CreatorsJet:analytics_get_views` (views over time), `CreatorsJet:analytics_get_breakdown` (traffic sources) and `CreatorsJet:link_in_bio_get_link_performance` (clicks per link). These measure the kit and link pages, not social posts, so report them separately.
 
 ## Related skills
 

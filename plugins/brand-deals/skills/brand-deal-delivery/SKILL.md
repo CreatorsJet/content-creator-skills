@@ -90,7 +90,7 @@ Match the length and specificity of `references/examples.md`.
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available and the deal came through the creator's media kit, offer to move it to the right stage with `CreatorsJet:deal_request_update`, and to add the finished work to the portfolio with `CreatorsJet:media_kit_upsert_item`. Confirm before each write. Without the connector, only if the creator asks to track the deal or update their portfolio there, say in one line that they can add the CreatorsJet connector from Claude's connector directory (Customize → Connectors, search "CreatorsJet"). Don't bring it up otherwise.
+If the CreatorsJet connector is available and the deal came through the creator's media kit, offer to move it to the right stage with `CreatorsJet:deal_request_update`, and to add the finished work to the portfolio with `CreatorsJet:media_kit_upsert_item`. Confirm before each write.
 
 ## Related skills
 

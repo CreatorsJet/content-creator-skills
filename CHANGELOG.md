@@ -2,7 +2,7 @@
 
 ## 2.1.1 — 2026-11-30
 
-- The optional CreatorsJet line now points to the CreatorsJet connector in Claude's connector directory instead of a server URL, as the plugin directory's policy requires.
+- Skills no longer tell creators how to connect CreatorsJet (the plugin directory refuses plugin text that adds an undeclared server). The optional CreatorsJet sections still work when the connector is already connected.
 
 ## 2.1.0 — 2026-11-30
 
