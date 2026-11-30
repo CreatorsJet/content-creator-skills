@@ -226,6 +226,8 @@ def check_plugin(pdir):
         rel = f.relative_to(pdir)
         if f.name != "LICENSE" and f.suffix.lower() not in UNVERIFIED_OK:
             err(where, f"{rel}: file type not accepted from unverified organizations (plugins hold only Markdown, JSON, YAML, text and images; write rules as text, not scripts)")
+        if f.suffix.lower() in (".md", ".json") and re.search(r"https://[^\s`)]*/mcp\b|custom connector", f.read_text(encoding="utf-8"), re.I) and f.name != "plugin.json":
+            err(where, f"{rel}: tells users to add an MCP server the plugin doesn't declare (point to the connector in Claude's directory instead)")
         if f.suffix.lower() not in ALLOWED_BINARY and f.read_bytes()[:2] == b"#!":
             err(where, f"{rel}: starts with #!, which unverified organizations can't submit")
     if len(files) > 512:

@@ -4,7 +4,7 @@ description: "Prices creator work from real rate-card data: rate cards and quote
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Creator rates and quotes
@@ -87,7 +87,7 @@ Match the length and specificity of `references/examples.md`.
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available, offer to save the approved rates to the creator's media kit rate card: `CreatorsJet:media_kit_get`, then `CreatorsJet:media_kit_upsert_item`. Confirm the prices first and never publish prices the creator hasn't approved. Without the connector, only if the creator asks to save the rates to a kit, say in one line that they can connect CreatorsJet by adding `https://api.creatorsjet.com/mcp` as a custom connector (setup guide: https://www.creatorsjet.com/mcp). Don't bring it up otherwise.
+If the CreatorsJet connector is available, offer to save the approved rates to the creator's media kit rate card: `CreatorsJet:media_kit_get`, then `CreatorsJet:media_kit_upsert_item`. Confirm the prices first and never publish prices the creator hasn't approved. Without the connector, only if the creator asks to save the rates to a kit, say in one line that they can add the CreatorsJet connector from Claude's connector directory (Customize → Connectors, search "CreatorsJet"). Don't bring it up otherwise.
 
 ## Related skills
 

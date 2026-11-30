@@ -4,7 +4,7 @@ description: "Helps creators land brand deals: brands that fit, the right contac
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Brand pitch
@@ -92,7 +92,7 @@ Match the length and specificity of `references/examples.md`.
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available: link the kit from `CreatorsJet:media_kit_get`; for inbound requests sent through the kit, read them with `CreatorsJet:deal_request_list` and `CreatorsJet:deal_request_get`; search brands and contacts with `CreatorsJet:sponsor_search_brands` then `CreatorsJet:sponsor_search_contacts` on plans that include the sponsor directory. Confirm the exact contact before any `CreatorsJet:sponsor_reveal_email`, since it uses credits. Without the connector, only if the creator asks for brand contacts or their kit's brand requests, say in one line that they can connect CreatorsJet by adding `https://api.creatorsjet.com/mcp` as a custom connector (setup guide: https://www.creatorsjet.com/mcp). Don't bring it up otherwise. Sponsor search needs Creator Max or a paid agency plan.
+If the CreatorsJet connector is available: link the kit from `CreatorsJet:media_kit_get`; for inbound requests sent through the kit, read them with `CreatorsJet:deal_request_list` and `CreatorsJet:deal_request_get`; search brands and contacts with `CreatorsJet:sponsor_search_brands` then `CreatorsJet:sponsor_search_contacts` on plans that include the sponsor directory. Confirm the exact contact before any `CreatorsJet:sponsor_reveal_email`, since it uses credits. Without the connector, only if the creator asks for brand contacts or their kit's brand requests, say in one line that they can add the CreatorsJet connector from Claude's connector directory (Customize → Connectors, search "CreatorsJet"). Don't bring it up otherwise. Sponsor search needs Creator Max or a paid agency plan.
 
 ## Related skills
 

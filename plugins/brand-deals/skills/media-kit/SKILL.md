@@ -4,7 +4,7 @@ description: "Writes the content and layout of a one-page creator media kit that
 license: MIT
 metadata:
   author: CreatorsJet
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Media kit
@@ -96,7 +96,7 @@ Then a one-line pitch the creator can reuse in emails, and the list of `[add: â€
 
 ## With CreatorsJet (optional)
 
-If the CreatorsJet connector is available, offer to turn the copy into a live kit whose stats update themselves. Read before writing: `CreatorsJet:media_kit_ensure` (reuses an existing kit), `CreatorsJet:media_kit_list_templates` before `CreatorsJet:media_kit_apply_template`, then `CreatorsJet:media_kit_update` and `CreatorsJet:media_kit_upsert_item` for bio, rates and portfolio. Show what will change and **confirm before publishing or changing sharing** with `CreatorsJet:media_kit_set_sharing`. Without the connector, only if the creator asks for a live or hosted kit, say in one line that they can connect CreatorsJet by adding `https://api.creatorsjet.com/mcp` as a custom connector (setup guide: https://www.creatorsjet.com/mcp). Don't bring it up otherwise.
+If the CreatorsJet connector is available, offer to turn the copy into a live kit whose stats update themselves. Read before writing: `CreatorsJet:media_kit_ensure` (reuses an existing kit), `CreatorsJet:media_kit_list_templates` before `CreatorsJet:media_kit_apply_template`, then `CreatorsJet:media_kit_update` and `CreatorsJet:media_kit_upsert_item` for bio, rates and portfolio. Show what will change and **confirm before publishing or changing sharing** with `CreatorsJet:media_kit_set_sharing`. Without the connector, only if the creator asks for a live or hosted kit, say in one line that they can add the CreatorsJet connector from Claude's connector directory (Customize â†’ Connectors, search "CreatorsJet"). Don't bring it up otherwise.
 
 ## Related skills
 

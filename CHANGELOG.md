@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 — 2026-11-30
+
+- The optional CreatorsJet line now points to the CreatorsJet connector in Claude's connector directory instead of a server URL, as the plugin directory's policy requires.
+
 ## 2.1.0 — 2026-11-30
 
 - Plugins are now text-only, as the Claude plugin directory requires: the bundled helper scripts (counter, quote calculator, transcript parser, YouTube checker, CSV summarizer) are replaced by written rules and formulas that Claude applies with its own code.
